@@ -1,0 +1,42 @@
+[
+    {
+        "id": "syncwave",
+        "name": "SyncWave",
+        "path": "/data/data/com.termux/files/home/ServerFiles/SyncWave",
+        "port": 8000,
+        "command": "node",
+        "args": [
+            "server.js"
+        ]
+    },
+    {
+        "id": "cloudvault",
+        "name": "CloudVault",
+        "path": "/data/data/com.termux/files/home/ServerFiles/CloudVault",
+        "port": 3000,
+        "command": "node",
+        "args": [
+            "server.js"
+        ]
+    },
+    {
+        "id": "timelines-unfolded",
+        "name": "Timelines Unfolded",
+        "path": "/data/data/com.termux/files/home/ServerFiles/timelines-unfolded",
+        "port": 2000,
+        "command": "node",
+        "args": [
+            "server.js"
+        ]
+    },
+    {
+        "id": "prime-node-automations-new",
+        "name": "prime-node-automations-new",
+        "path": "/data/data/com.termux/files/home/ServerFiles/prime-node-automations-new",
+        "port": 5173,
+        "command": "node",
+        "args": [
+            "server.js"
+        ]
+    }
+]

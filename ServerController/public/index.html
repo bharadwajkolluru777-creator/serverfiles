@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Dashboard PRO</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-animation">
+    </div>
+
+    <nav class="top-bar glass-panel">
+        <div class="top-bar-left">
+            <h1><i class="fa-solid fa-server neon-text"></i> Server Controller</h1>
+            <span class="subtitle">Advanced System Diagnostics</span>
+        </div>
+        <div class="top-bar-right">
+            <a href="settings.html" class="glass-btn icon-btn" title="Settings"><i class="fa-solid fa-gear"></i></a>
+        </div>
+    </nav>
+
+    <div class="dashboard">
+
+        <main class="stats-grid">
+            <!-- CPU Temp -->
+            <div class="glass-card stat-card" id="card-temp">
+                <div class="card-icon"><i class="fa-solid fa-temperature-three-quarters"></i></div>
+                <div class="card-info">
+                    <h3>Core Temp</h3>
+                    <div class="value" id="val-temp">-- °C</div>
+                </div>
+                <div class="chart-container"><canvas id="chart-temp"></canvas></div>
+            </div>
+
+            <!-- CPU Usage -->
+            <div class="glass-card stat-card" id="card-cpu">
+                <div class="card-icon"><i class="fa-solid fa-microchip"></i></div>
+                <div class="card-info">
+                    <h3>CPU Usage</h3>
+                    <div class="value" id="val-cpu">-- %</div>
+                </div>
+                <div class="chart-container"><canvas id="chart-cpu"></canvas></div>
+            </div>
+
+            <!-- GPU Usage -->
+            <div class="glass-card stat-card" id="card-gpu">
+                <div class="card-icon"><i class="fa-solid fa-desktop"></i></div>
+                <div class="card-info">
+                    <h3>GPU Usage</h3>
+                    <div class="value" id="val-gpu">-- %</div>
+                </div>
+                <div class="chart-container"><canvas id="chart-gpu"></canvas></div>
+            </div>
+
+            <!-- RAM -->
+            <div class="glass-card stat-card" id="card-ram">
+                <div class="card-icon"><i class="fa-solid fa-memory"></i></div>
+                <div class="card-info">
+                    <h3>RAM</h3>
+                    <div class="value" id="val-ram">-- GB / -- GB</div>
+                    <div class="subtitle" id="sub-ram">--%</div>
+                </div>
+                <div class="chart-container"><canvas id="chart-ram"></canvas></div>
+            </div>
+
+            <!-- ROM -->
+            <div class="glass-card stat-card" id="card-rom">
+                <div class="card-icon"><i class="fa-solid fa-hard-drive"></i></div>
+                <div class="card-info">
+                    <h3>ROM</h3>
+                    <div class="value" id="val-rom">-- GB / -- GB</div>
+                    <div class="subtitle" id="sub-rom">--%</div>
+                </div>
+                <div class="progress-bar"><div class="progress" id="prog-rom"></div></div>
+            </div>
+
+            <!-- Phone Battery -->
+            <div class="glass-card stat-card" id="card-battery">
+                <div class="card-icon"><i class="fa-solid fa-bolt-lightning" id="icon-battery"></i></div>
+                <div class="card-info">
+                    <h3>Phone Battery</h3>
+                    <div class="value" id="val-battery">-- %</div>
+                    <div class="subtitle" id="sub-battery">--</div>
+                </div>
+                <div class="progress-bar"><div class="progress" id="prog-battery"></div></div>
+            </div>
+
+            <!-- Internet Speed -->
+            <div class="glass-card stat-card" id="card-net">
+                <div class="card-icon"><i class="fa-solid fa-globe"></i></div>
+                <div class="card-info">
+                    <h3>Network</h3>
+                    <div class="net-stats">
+                        <div class="net-val"><i class="fa-solid fa-arrow-down"></i> <span id="val-down">-</span> Mbps</div>
+                        <div class="net-val"><i class="fa-solid fa-arrow-up"></i> <span id="val-up">-</span> Mbps</div>
+                    </div>
+                    <button id="speed-test-btn" class="glass-btn primary-btn" style="margin-top: 10px; width: 100%; font-size: 0.8rem; padding: 5px;">Run Speed Test</button>
+                </div>
+            </div>
+        </main>
+
+        <div class="bottom-grid">
+            <section class="glass-panel projects-section" style="grid-column: 1 / -1;">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-diagram-project"></i> Hosted Projects</h2>
+                    <div class="header-actions" style="display: flex; gap: 10px;">
+                        <button id="add-new-btn" class="glass-btn icon-btn" title="Add New Project"><i class="fa-solid fa-plus"></i></button>
+                        <button id="refresh-servers-btn" class="glass-btn icon-btn" title="Refresh list"><i class="fa-solid fa-rotate-right"></i></button>
+                    </div>
+                </div>
+                <div class="service-list-container" id="services-list">
+                    <!-- Projects injected here -->
+                    <div class="loading-state">Loading projects...</div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="project-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <div class="section-header">
+                <h2 id="form-title"><i class="fa-solid fa-folder-plus"></i> Add New Path</h2>
+                <button type="button" class="glass-btn icon-btn" id="close-modal-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="add-project-form" class="modal-form">
+                <input type="hidden" id="edit-project-id" value="">
+                <div class="input-group">
+                    <label>Project Name</label>
+                    <input type="text" id="project-name" required placeholder="e.g., CloudVault">
+                </div>
+                <div class="input-group">
+                    <label>Project ZIP File (Upload)</label>
+                    <input type="file" id="project-zip" accept=".zip">
+                </div>
+                <div class="input-group">
+                    <label>Absolute Path (Optional if uploading)</label>
+                    <input type="text" id="project-path" placeholder="e.g., C:\Users\bhara\Desktop\Server Files\CloudVault">
+                </div>
+                <div class="input-group">
+                    <label>Code Runner (Command)</label>
+                    <input type="text" id="project-cmd" required placeholder="e.g., node server.js">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="glass-btn primary-btn" id="submit-btn"><i class="fa-solid fa-check"></i> Save Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

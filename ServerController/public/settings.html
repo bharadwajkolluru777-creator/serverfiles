@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Server Dashboard PRO</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .settings-container {
+            max-width: 600px;
+            margin: 40px auto;
+            text-align: center;
+            padding: 40px;
+        }
+        .stop-btn {
+            background-color: rgba(220, 38, 38, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            margin-top: 30px;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        .stop-btn:hover {
+            background-color: rgba(239, 68, 68, 0.2);
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+            border-color: rgba(239, 68, 68, 0.8);
+        }
+    </style>
+</head>
+<body>
+    <div class="background-animation"></div>
+
+    <nav class="top-bar glass-panel">
+        <div class="top-bar-left" style="display: flex; align-items: center; gap: 15px;">
+            <a href="index.html" class="glass-btn icon-btn" title="Back"><i class="fa-solid fa-arrow-left"></i></a>
+            <div>
+                <h1><i class="fa-solid fa-gear neon-text"></i> Settings</h1>
+                <span class="subtitle">System Configuration</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard">
+        <div class="glass-card settings-container" style="display: flex; flex-direction: column; gap: 25px;">
+            <div style="text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 25px;">
+                <h2 style="font-size: 1.6rem; font-weight: 600; margin-bottom: 10px;"><i class="fa-solid fa-lock neon-text"></i> Security & Access</h2>
+                
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+                    <div>
+                        <h3 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 4px;">Password Protection</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Ask for password whenever the dashboard loads</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="auth-toggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div>
+                <h2 style="font-size: 1.6rem; font-weight: 600; text-align: center;"><i class="fa-solid fa-power-off" style="color: var(--danger);"></i> System Shutdown</h2>
+                <p style="color: var(--text-secondary); margin-top: 10px; font-size: 0.95rem; line-height: 1.5; text-align: center;">Completely stop the background Server Controller node process.</p>
+                
+                <button id="shutdown-btn" class="glass-btn stop-btn">
+                    <i class="fa-solid fa-skull"></i> Stop Server Controller
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        const authToggle = document.getElementById('auth-toggle');
+        authToggle.checked = localStorage.getItem('auth_required') === 'true';
+
+        authToggle.addEventListener('change', () => {
+            if (authToggle.checked) {
+                localStorage.setItem('auth_required', 'true');
+            } else {
+                localStorage.removeItem('auth_required');
+                sessionStorage.removeItem('auth_unlocked');
+            }
+        });
+
+        document.getElementById('shutdown-btn').addEventListener('click', async () => {
+            if (confirm("Are you sure you want to shut down the Server Controller? You will lose access to this dashboard until you manually restart it.")) {
+                try {
+                    const res = await fetch('/api/shutdown', { method: 'POST' });
+                    if (res.ok) {
+                        document.body.innerHTML = `
+                            <div style="display: flex; height: 100vh; flex-direction: column; justify-content: center; align-items: center; color: white; font-family: 'Outfit', sans-serif;">
+                                <i class="fa-solid fa-power-off" style="font-size: 4rem; color: #ef4444; margin-bottom: 20px;"></i>
+                                <h1 style="font-size: 2.5rem; margin-bottom: 10px;">Server Controller Stopped</h1>
+                                <p style="color: #94a3b8; font-size: 1.2rem;">You can safely close this window.</p>
+                            </div>
+                        `;
+                    }
+                } catch (e) {
+                    alert('Error connecting to server. It may have already stopped.');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
