@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Dashboard — Prime Node Automations</title>
+  <meta name="description"
+    content="Manage your Prime Node Automations client workspace. Monitor active web application deployments, AI workflows, and live edge infrastructure." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://primenodeautomations.inwd.online/dashboard.html" />
+
+  <!-- Preconnect for Google Fonts -->
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" />
+  </noscript>
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+
+<body class="theme-cream login-page-body dashboard-body">
+  <!-- Custom Magnetic Cursor -->
+  <span id="magnetic-cursor" class="magnetic-cursor"></span>
+
+  <!-- PCB Schematic Background Canvas -->
+  <canvas id="pcb-canvas" class="pcb-canvas-overlay"></canvas>
+
+  <div class="dashboard-app-wrapper">
+    <!-- Top Bar Header (Logo set in Top Bar) -->
+    <header class="dashboard-topbar header-glass font-sans">
+      <div class="topbar-left">
+        <a href="/" class="logo-group no-cursor-envelope" aria-label="Prime Node Automations Home">
+          <figure class="logo-mark">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </figure>
+          <h2 class="logo-text-block">
+            <span class="logo-text">prime node</span>
+            <span class="logo-subtext font-sans">
+              <span>A</span><span>U</span><span>T</span><span>O</span><span>M</span><span>A</span><span>T</span><span>I</span><span>O</span><span>N</span><span>S</span>
+            </span>
+          </h2>
+        </a>
+      </div>
+
+      <div class="topbar-right font-sans">
+        <div class="notification-wrapper">
+          <button type="button" id="topbar-notification-btn" class="topbar-notification-btn" aria-label="Notifications" title="Notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="notification-badge-dot"></span>
+          </button>
+
+          <!-- Notification Dropdown Popup (No background dimming) -->
+          <div id="notification-dropdown" class="notification-dropdown-panel font-sans">
+            <header class="notification-panel-header">
+              <span class="panel-title">Notifications</span>
+              <span class="panel-badge font-mono">0 New</span>
+            </header>
+            <div class="notification-panel-body">
+              <div class="notification-empty-state">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="empty-bell-icon">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <p class="empty-text">No new notifications.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="/login.html" class="btn-ghost-logout">Sign Out</a>
+      </div>
+    </header>
+
+    <div class="dashboard-main-layout">
+      <!-- Sidebar Navigation (Sidebar Toggle inside Sidebar) -->
+      <aside id="dashboard-sidebar" class="dashboard-sidebar font-sans">
+        <button id="sidebar-collapse-btn" class="sidebar-toggle-btn" aria-label="Toggle Sidebar" title="Collapse / Expand Sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+          <span>Collapse menu</span>
+        </button>
+
+        <nav class="sidebar-menu">
+          <a href="#overview" class="sidebar-item active" title="Dashboard">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span>Dashboard</span>
+          </a>
+          <a href="#projects" class="sidebar-item" title="Projects & Apps">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span>Projects & Apps</span>
+          </a>
+          <a href="#performance" class="sidebar-item" title="Performance & Edge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span>Performance & Edge</span>
+          </a>
+          <a href="#logs" class="sidebar-item" title="System Logs">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            <span>System Logs</span>
+          </a>
+          <a href="#custom-setup" class="sidebar-item" title="Custom Setup">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            <span>Custom Setup</span>
+          </a>
+          <a href="#settings" class="sidebar-item" title="Settings">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Sidebar Overlay for Mobile -->
+      <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+      <!-- Main Content Panel -->
+      <main class="dashboard-main-content">
+        <div class="dashboard-content-body font-sans">
+          
+          <!-- SECTION 1: OVERVIEW -->
+          <div id="section-overview" class="dashboard-view-section active">
+            <!-- Hero Welcome Banner -->
+            <section class="dashboard-hero-banner">
+              <header class="dashboard-hero-header">
+                <h1 class="dashboard-title font-serif showcase-title">
+                  Welcome to your <em class="highlight-italic">dashboard.</em>
+                </h1>
+                <p class="dashboard-sub">
+                  Monitor your active AI automation engines, deployed web applications, and edge infrastructure in real time.
+                </p>
+              </header>
+            </section>
+
+            <!-- Overview Summary Metric Cards (3 Divs) -->
+            <section class="dashboard-stats-grid">
+              <!-- Div 1: Active Sections -->
+              <div class="stat-card">
+                <div class="stat-card-top">
+                  <span class="stat-label">Active Sections</span>
+                </div>
+                <div class="stat-number font-serif">6</div>
+                <div class="stat-footer font-sans">Active workspace sections</div>
+              </div>
+
+              <!-- Div 2: Hosted Projects -->
+              <div class="stat-card">
+                <div class="stat-card-top">
+                  <span class="stat-label">Hosted Projects</span>
+                </div>
+                <div id="stat-hosted-projects-count" class="stat-number font-serif">0</div>
+                <div id="stat-hosted-projects-sub" class="stat-footer font-sans">No live deployments yet</div>
+              </div>
+
+              <!-- Div 3: Developing Projects -->
+              <div class="stat-card">
+                <div class="stat-card-top">
+                  <span class="stat-label">Developing Projects</span>
+                </div>
+                <div id="stat-developing-projects-count" class="stat-number font-serif">0</div>
+                <div id="stat-developing-projects-sub" class="stat-footer font-sans">No builds in pipeline</div>
+              </div>
+            </section>
+          </div>
+
+          <!-- SECTION 2: PROJECTS & APPS -->
+          <div id="section-projects" class="dashboard-view-section" style="display: none;">
+            <div class="view-header">
+              <h2 class="view-title font-serif showcase-title">Projects & Applications</h2>
+              <p class="view-subtitle">Manage your hosted web applications, active domains, and edge deployments.</p>
+            </div>
+            
+            <div id="projects-empty-card" class="empty-state-card">
+              <h3 class="empty-title font-serif">No Hosted Projects Yet</h3>
+              <p class="empty-sub">Get started by launching a new ATS Resume Page, SaaS Landing Page, or Custom AI Web App.</p>
+              <button class="btn-create-project-empty">+ Create New Project</button>
+            </div>
+
+            <div id="projects-list-grid" class="projects-list-grid font-sans" style="display: none;"></div>
+          </div>
+
+          <!-- SECTION: CREATE PROJECT -->
+          <div id="section-create-project" class="dashboard-view-section" style="display: none;">
+            <div class="create-project-top-nav">
+              <button type="button" id="btn-back-to-previous" class="btn-back-link font-sans">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                <span>Back</span>
+              </button>
+            </div>
+
+            <div class="view-header">
+              <h2 class="view-title font-serif showcase-title">Create New Project</h2>
+              <p class="view-subtitle">Define project scope, architecture configuration, and deployment settings.</p>
+            </div>
+
+            <div class="create-project-card font-sans">
+              <form id="create-project-form" onsubmit="event.preventDefault();">
+                <div class="form-group">
+                  <label for="project-name-input" class="form-label">Project Name <span class="required-star">*</span></label>
+                  <input type="text" id="project-name-input" class="form-input" placeholder="e.g. My AI Web App" autocomplete="off" />
+                  <p class="form-help-text">Give your project a unique identifier or title for your workspace.</p>
+                </div>
+
+                <div class="form-group">
+                  <label for="project-description-input" class="form-label">Project Description</label>
+                  <textarea id="project-description-input" class="form-input form-textarea" rows="3" placeholder="Briefly describe the purpose, goals, or target audience for this project..." autocomplete="off"></textarea>
+                  <p class="form-help-text">Provide a summary of what this automation or application does.</p>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Project Type <span class="required-star">*</span></label>
+                  <p class="form-help-text">Select the category of web project you want to build or deploy.</p>
+                  
+                  <div class="project-type-selector-grid">
+                    <!-- Option 1: Resume Page -->
+                    <label class="project-type-card">
+                      <input type="radio" name="project-type" value="resume" checked class="type-radio-input" />
+                      <div class="type-card-content">
+                        <div class="type-card-icon">
+                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                        </div>
+                        <div class="type-card-text">
+                          <span class="type-title">ATS Resume Page</span>
+                          <span class="type-desc">AI-optimized professional portfolio & interactive CV</span>
+                        </div>
+                      </div>
+                    </label>
+
+                    <!-- Option 2: Business Landing Page -->
+                    <label class="project-type-card">
+                      <input type="radio" name="project-type" value="landing" class="type-radio-input" />
+                      <div class="type-card-content">
+                        <div class="type-card-icon">
+                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                        </div>
+                        <div class="type-card-text">
+                          <span class="type-title">Business Landing Page</span>
+                          <span class="type-desc">High-converting SaaS & brand agency website</span>
+                        </div>
+                      </div>
+                    </label>
+
+                    <!-- Option 3: Web Application -->
+                    <label class="project-type-card">
+                      <input type="radio" name="project-type" value="webapp" class="type-radio-input" />
+                      <div class="type-card-content">
+                        <div class="type-card-icon">
+                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                        </div>
+                        <div class="type-card-text">
+                          <span class="type-title">Web Application</span>
+                          <span class="type-desc">Full-stack web app with backend API & database</span>
+                        </div>
+                      </div>
+                    </label>
+
+                    <!-- Option 4: Custom Setup -->
+                    <label class="project-type-card">
+                      <input type="radio" name="project-type" value="custom" class="type-radio-input" />
+                      <div class="type-card-content">
+                        <div class="type-card-icon">
+                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                        </div>
+                        <div class="type-card-text">
+                          <span class="type-title">Custom Setup</span>
+                          <span class="type-desc">Custom AI node workflow & automated setup</span>
+                        </div>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Container for additional fields -->
+                <div id="create-project-additional-fields" class="additional-fields-container"></div>
+
+                <div class="create-project-action-row">
+                  <button type="submit" id="create-project-submit-btn" class="btn-primary btn-rainbow-border btn-create-submit">
+                    <span id="create-project-btn-text">Create Project and Get Quote</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- SECTION 3: PERFORMANCE & EDGE -->
+          <div id="section-performance" class="dashboard-view-section" style="display: none;">
+            <div class="view-header">
+              <h2 class="view-title font-serif showcase-title">Performance & Edge Infrastructure</h2>
+              <p class="view-subtitle">Real-time edge CDN latency, cache hit ratios, and project performance monitoring.</p>
+            </div>
+            
+            <div class="empty-state-card">
+              <h3 class="empty-title font-serif">No Monitored Projects Yet</h3>
+              <p class="empty-sub">Deploy your first project to view real-time latency, uptime, and edge CDN performance telemetry.</p>
+              <button class="btn-create-project-empty">+ Create New Project</button>
+            </div>
+          </div>
+
+          <!-- SECTION 5: SYSTEM LOGS -->
+          <div id="section-logs" class="dashboard-view-section" style="display: none;">
+            <div class="view-header">
+              <h2 class="view-title font-serif showcase-title">System Execution Logs</h2>
+              <p class="view-subtitle">Live system event telemetry, authentication audits, and API logs.</p>
+            </div>
+            <div class="logs-terminal-card font-mono">
+              <div class="log-row info"><span class="log-time">[17:00:12]</span> <span class="log-bullet">›</span> [System] Connected to Prime Node Edge Cluster (Node-US-East)</div>
+              <div class="log-row success"><span class="log-time">[17:00:14]</span> <span class="log-bullet">›</span> [Auth] Session authenticated cleanly for client workspace</div>
+              <div class="log-row info"><span class="log-time">[17:00:16]</span> <span class="log-bullet">›</span> [Telemetry] Health check ping: 200 OK (Latency: 12ms)</div>
+              <div class="log-row highlight"><span class="log-time">[17:00:20]</span> <span class="log-bullet">›</span> [Dashboard] Ready — 6 active sections initialized</div>
+            </div>
+          </div>
+
+          <!-- SECTION 6: SETTINGS -->
+          <div id="section-settings" class="dashboard-view-section" style="display: none;">
+            <div class="view-header">
+              <h2 class="view-title font-serif showcase-title">Settings</h2>
+              <p class="view-subtitle">Manage your API credentials, workspace tokens, and security profile.</p>
+            </div>
+            <div class="settings-card-box">
+              <h3 class="settings-card-title font-serif">API Keys</h3>
+              <p class="settings-card-sub">Use your production API key to authenticate CLI tooling and background SDKs.</p>
+              <div class="api-key-input-group font-mono">
+                <input type="text" readonly value="pn_live_sk_8f9302194827103948201934" class="key-field" />
+                <button class="btn-copy-key">Copy Key</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 7: DEDICATED REQUEST QUOTE FORM SCREEN -->
+          <div id="section-request-quote" class="dashboard-view-section" style="display: none;">
+            <div class="view-header">
+              <h2 id="quote-service-heading" class="view-title font-serif showcase-title">Request Quote for Service</h2>
+              <p class="view-subtitle">Enter your contact details and specific requirements to receive a customized quote proposal.</p>
+            </div>
+
+            <div class="create-project-card font-sans">
+              <form id="request-quote-form">
+                <div class="form-group">
+                  <label class="form-label">Chosen Service</label>
+                  <input type="text" id="quote-service-title-input" class="form-input" readonly style="background: rgba(255,255,255,0.04); color: #60a5fa; font-weight: 600; cursor: not-allowed;" />
+                </div>
+
+                <div class="form-group">
+                  <label for="quote-contact-name" class="form-label">Contact Name <span class="required-star">*</span></label>
+                  <input type="text" id="quote-contact-name" class="form-input" placeholder="Enter your full name..." required autocomplete="name" />
+                </div>
+
+                <div class="form-group">
+                  <label for="quote-contact-email" class="form-label">Email Address <span class="required-star">*</span></label>
+                  <input type="email" id="quote-contact-email" class="form-input" placeholder="name@company.com" required autocomplete="email" />
+                </div>
+
+                <div class="form-group">
+                  <label for="quote-contact-phone" class="form-label">Contact Number / Phone <span class="required-star">*</span></label>
+                  <input type="tel" id="quote-contact-phone" class="form-input" placeholder="+1 (555) 000-0000" required autocomplete="tel" />
+                </div>
+
+                <div class="form-group">
+                  <label for="quote-detailed-description" class="form-label">Detailed Description of Requested Services <span class="required-star">*</span></label>
+                  <textarea id="quote-detailed-description" class="form-input form-textarea" rows="5" placeholder="Provide complete specifications, features, target audience, technical requirements, or deadlines for your requested service..." required></textarea>
+                </div>
+
+                <div class="create-project-action-row">
+                  <button type="submit" id="btn-send-quote-email" class="btn-primary btn-rainbow-border btn-create-submit">
+                    <span id="btn-send-quote-text">Get Quote</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="22" y1="2" x2="11" y2="13"></line>
+                      <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- SECTION 8: DEDICATED CUSTOM SETUP FORM SCREEN -->
+          <div id="section-custom-setup" class="dashboard-view-section" style="display: none;">
+            <div class="view-header">
+              <h2 class="view-title font-serif showcase-title">Custom Setup Option</h2>
+              <p class="view-subtitle">Enter your email and setup description to request a custom workflow or AI node automation.</p>
+            </div>
+
+            <div class="create-project-card font-sans">
+              <form id="custom-setup-form">
+                <div class="form-group">
+                  <label for="custom-setup-email" class="form-label">Email Address <span class="required-star">*</span></label>
+                  <input type="email" id="custom-setup-email" class="form-input" placeholder="name@company.com" required autocomplete="email" />
+                  <p class="form-help-text">Your email address for receiving the custom setup proposal & updates.</p>
+                </div>
+
+                <div class="form-group">
+                  <label for="custom-setup-description" class="form-label">Custom Setup Description <span class="required-star">*</span></label>
+                  <textarea id="custom-setup-description" class="form-input form-textarea" rows="5" placeholder="Enter full details and requirements for your custom setup, automation workflow, or AI software integration..." required autocomplete="off"></textarea>
+                  <p class="form-help-text">Provide complete specifications or goals for Prime Node Automations.</p>
+                </div>
+
+                <div class="create-project-action-row">
+                  <button type="submit" id="btn-custom-setup-submit" class="btn-primary btn-rainbow-border btn-flying-arrow-btn">
+                    <span class="btn-flying-arrow-text">Send Custom Setup</span>
+                    <span class="flying-arrow-viewport">
+                      <span class="flying-arrow-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <line x1="22" y1="2" x2="11" y2="13"></line>
+                          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                      </span>
+                    </span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

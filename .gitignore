@@ -1,0 +1,11 @@
+﻿node_modules/
+dist/
+logs/
+uploads/
+trash/
+.venv/
+__pycache__/
+*.log
+*.db
+.env
+credentials.md

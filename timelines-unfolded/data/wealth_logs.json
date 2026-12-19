@@ -1,0 +1,83 @@
+[
+  {
+    "id": 1780311900301,
+    "userId": "u_1780311971289",
+    "date": "Jun 1, 2026",
+    "type": "INCOME",
+    "category": "Freelance",
+    "amount": 45000,
+    "description": "Full-stack client freelance payout"
+  },
+  {
+    "id": 1780311900302,
+    "userId": "u_1780311971289",
+    "date": "Jun 2, 2026",
+    "type": "EXPENDITURE",
+    "category": "Tech Hardware",
+    "amount": 12500,
+    "description": "Mechanical keyboard and mouse upgrades"
+  },
+  {
+    "id": 1780392714479,
+    "userId": "u_1780311971289",
+    "date": "Jun 2, 2026",
+    "type": "INCOME",
+    "category": "Other",
+    "amount": 100000,
+    "description": ""
+  },
+  {
+    "id": 1780395079275,
+    "userId": "u_1780311971289",
+    "date": "Jun 2, 2026",
+    "type": "EXPENDITURE",
+    "category": "Other",
+    "amount": 132500,
+    "description": ""
+  },
+  {
+    "id": 1780395101866,
+    "userId": "u_1780311971289",
+    "date": "Jun 2, 2026",
+    "type": "INCOME",
+    "category": "Other",
+    "amount": 3500,
+    "description": ""
+  },
+  {
+    "id": 1780395135291,
+    "userId": "u_1780311971289",
+    "date": "Jun 2, 2026",
+    "type": "EXPENDITURE",
+    "category": "Other",
+    "amount": 500,
+    "description": "for fun"
+  },
+  {
+    "id": 1780395147176,
+    "userId": "u_1780311971289",
+    "date": "Jun 2, 2026",
+    "type": "EXPENDITURE",
+    "category": "Other",
+    "amount": 127,
+    "description": "foe domain"
+  },
+  {
+    "id": 1780637953041,
+    "userId": "u_1780311971288",
+    "date": "Jun 5, 2026",
+    "type": "INCOME",
+    "category": "Food",
+    "amount": 100000,
+    "description": ""
+  },
+  {
+    "id": 1780637961777,
+    "userId": "u_1780311971288",
+    "date": "Jun 5, 2026",
+    "type": "EXPENDITURE",
+    "category": "Food",
+    "amount": 57999,
+    "description": ""
+  }
+]

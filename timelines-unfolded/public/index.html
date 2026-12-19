@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timelines Unfolded</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="border-r border-outline-variant bg-background flex flex-col shrink-0 z-10" style="width: 256px;">
+        <div class="flex items-center justify-center gap-3 border-b border-outline-variant shrink-0 px-4" style="height: 64px;">
+            <img src="logo.png" alt="Logo" class="w-5 h-5 rounded-sm drop-shadow" style="width: 20px; height: 20px;">
+            <h1 class="font-label-caps text-11 font-bold tracking-widest text-primary uppercase text-center leading-tight">
+                Timelines Unfolded
+            </h1>
+        </div>
+        
+        <nav class="flex-1 overflow-y-auto py-6 flex flex-col gap-2">
+            <div class="nav-item active font-label-caps text-11 tracking-wider uppercase" data-view="dashboard">
+                <span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </div>
+            <div class="nav-item font-label-caps text-11 tracking-wider uppercase" data-view="weekly">
+                <span class="material-symbols-outlined">insights</span>
+                Weekly Flow
+            </div>
+            <div class="nav-item font-label-caps text-11 tracking-wider uppercase" data-view="calendar">
+                <span class="material-symbols-outlined">calendar_month</span>
+                Calendar
+            </div>
+            <div class="nav-item font-label-caps text-11 tracking-wider uppercase" data-view="wealth">
+                <span class="material-symbols-outlined">account_balance_wallet</span>
+                Wealth Vault
+            </div>
+            <div class="nav-item font-label-caps text-11 tracking-wider uppercase" data-view="habits">
+                <span class="material-symbols-outlined">rebase_edit</span>
+                Habit Tracker
+            </div>
+            <div class="nav-item font-label-caps text-11 tracking-wider uppercase mt-auto" data-view="settings">
+                <span class="material-symbols-outlined">settings</span>
+                Settings
+            </div>
+        </nav>
+        
+    </aside>
+
+    <main class="flex-1 flex flex-col h-full">
+        <header class="border-b border-outline-variant bg-surface-container flex items-center justify-between shrink-0" style="height: 64px; padding-left: 48px; padding-right: 48px;">
+            <div class="flex items-center gap-3">
+                <span id="top-bar-icon" class="material-symbols-outlined text-primary text-24">dashboard</span>
+                <h2 id="top-bar-title" class="font-label-caps text-14 font-bold tracking-widest text-primary uppercase">Dashboard</h2>
+            </div>
+            <button onclick="logout()" class="text-outline hover:text-error transition-colors flex items-center gap-2" title="Sign out">
+                <span id="auth-username-display" class="font-label-caps text-11 uppercase tracking-widest font-bold"></span>
+                <span class="material-symbols-outlined text-20">logout</span>
+            </button>
+        </header>
+
+        <div class="flex-1 p-8 overflow-y-auto custom-scrollbar">
+            <!-- VIEW: DASHBOARD -->
+            <section id="view-dashboard" class="view-section h-full flex flex-col px-4 pt-4">
+                <div class="grid grid-cols-12 gap-4 mb-4 shrink-0">
+                    <!-- Clock -->
+                    <div class="col-span-6 glass-panel p-6 flex flex-col items-center justify-center relative overflow-hidden">
+                        <h3 class="font-label-caps text-10 text-on-surface-variant tracking-widest uppercase mb-4">Current Pulse</h3>
+                        <div class="text-60 font-bold text-primary font-code tracking-tight drop-shadow-glow" style="line-height: 1;">
+                            <span id="clock-hours">00</span><span class="text-outline mx-1 animate-pulse">:</span><span id="clock-minutes">00</span><span class="text-18 text-outline ml-2 font-normal" id="clock-seconds" style="align-self: flex-end; margin-bottom: 4px;">:00</span>
+                        </div>
+                        <p class="font-code text-11 text-outline mt-4" id="clock-date">Loading...</p>
+                    </div>
+                    
+                    <!-- Wealth -->
+                    <div class="col-span-3 glass-panel p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-6">
+                                <h3 class="font-label-caps text-10 text-on-surface-variant tracking-widest uppercase">Wealth Snapshot</h3>
+                                <span class="material-symbols-outlined text-primary text-16">account_balance_wallet</span>
+                            </div>
+                            <p class="font-label-caps text-9 text-outline mb-1 uppercase tracking-wider">Net Liquidity</p>
+                            <div class="font-bold text-20 text-on-surface">₹<span id="dash-wealth">0.00</span></div>
+                        </div>
+                        <div class="flex justify-between items-end mt-4">
+                            <span class="font-code text-10 text-outline" id="dash-wealth-logs-count">0 Logs tracked</span>
+                            <span class="font-label-caps text-10 text-primary uppercase tracking-widest flex items-center gap-1 cursor-pointer hover:text-primary-accent transition-colors" onclick="document.querySelector('[data-view=\'wealth\']').click()">Vault <span class="material-symbols-outlined text-14">arrow_forward</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Habits Pulse -->
+                    <div class="col-span-3 glass-panel p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-6">
+                                <h3 class="font-label-caps text-10 text-on-surface-variant tracking-widest uppercase">Habits Pulse</h3>
+                                <span class="material-symbols-outlined text-primary-accent text-16">rebase_edit</span>
+                            </div>
+                            <p class="font-label-caps text-9 text-outline mb-1 uppercase tracking-wider">Today's Goals</p>
+                            <div class="flex items-baseline gap-2">
+                                <span class="font-bold text-20 text-on-surface" id="dash-habits-completed">0</span>
+                                <span class="text-12 text-outline font-code" id="dash-habits-total">/ 0</span>
+                                <span class="text-9 text-outline ml-auto font-label-caps uppercase tracking-wider">Completed</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-end mt-4">
+                            <div class="flex flex-col gap-1">
+                                <span class="font-code text-10 text-outline">Active: 0d //</span>
+                                <span class="font-code text-10 text-outline">Best: 0d</span>
+                            </div>
+                            <span class="font-label-caps text-10 text-primary-accent uppercase tracking-widest flex items-center gap-1 cursor-pointer hover:text-primary transition-colors" onclick="document.querySelector('[data-view=\'habits\']').click()">Habits <span class="material-symbols-outlined text-14">arrow_forward</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-4 flex-1 min-h-0">
+                    <!-- Tasks Section -->
+                    <div class="col-span-7 glass-panel flex flex-col h-full">
+                        <div class="p-4 border-b flex justify-between items-center shrink-0">
+                            <h3 class="font-label-caps text-11 font-bold tracking-wider text-on-surface-variant uppercase">All Tasks</h3>
+                            <span class="font-code text-12 text-primary px-2 py-1 bg-surface-container-high border rounded" id="dash-active-count">0 Active</span>
+                        </div>
+                        <div class="p-4 flex flex-col flex-1 overflow-hidden">
+                            <div class="relative mb-4 shrink-0">
+                                <span class="material-symbols-outlined absolute text-outline" style="left:12px; top:50%; transform:translateY(-50%);">terminal</span>
+                                <input type="text" id="dash-new-task" class="input-field" style="padding-left: 40px;" placeholder="+ Add new task... (press Enter)">
+                            </div>
+                            <ul id="dash-task-list" class="flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-2 pr-2">
+                                <!-- Tasks injected here -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Agenda -->
+                    <div class="col-span-5 glass-panel flex flex-col h-full">
+                        <div class="p-4 border-b shrink-0 flex items-center justify-between">
+                            <h3 class="font-label-caps text-11 font-bold tracking-wider text-on-surface-variant uppercase flex items-center justify-between w-full">
+                                <span>Upcoming Agenda</span>
+                                <span id="dash-agenda-date" class="font-code text-10 text-primary-accent ml-2 font-normal"></span>
+                            </h3>
+                        </div>
+                        <div class="p-4 relative flex-1 overflow-y-auto custom-scrollbar">
+                            <div class="relative min-h-full">
+                                <div class="flex flex-col gap-6 relative" id="dash-agenda-list">
+                                    <p class="text-outline text-14 text-center mt-8">No upcoming tasks.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: WEEKLY FLOW -->
+            <section id="view-weekly" class="view-section hidden h-full flex flex-col">
+                <div class="h-full flex flex-col px-4">
+                    <div class="border-b border-outline-variant pb-6 mb-6 flex items-start gap-12 shrink-0">
+                        <div class="flex items-start gap-6">
+                            <div class="flex items-center gap-2 mt-1">
+                                <button id="week-prev" class="btn-icon"><span class="material-symbols-outlined">chevron_left</span></button>
+                                <button id="week-today" class="btn-today">TODAY</button>
+                                <button id="week-next" class="btn-icon"><span class="material-symbols-outlined">chevron_right</span></button>
+                            </div>
+                            <div>
+                                <h2 class="font-code text-14 text-on-surface uppercase tracking-widest flex items-center gap-2 font-bold mb-2">
+                                    <span class="material-symbols-outlined">insights</span> WEEKLY FLOW
+                                </h2>
+                                <p class="font-code text-11 text-outline uppercase tracking-wider" id="weekly-subtitle">WEEK 23 (JUN 1 - JUN 7, 2026)</p>
+                            </div>
+                        </div>
+                        <div class="flex-1 flex justify-center">
+                            <div id="weekly-minical" class="bg-surface-container-low border border-outline-variant rounded p-3 flex flex-col items-center">
+                                <!-- Mini Cal Injected -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 overflow-x-auto custom-scrollbar pb-4">
+                        <div class="flex gap-4 h-full min-w-max" id="weekly-columns">
+                            <!-- Columns injected -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: CALENDAR -->
+            <section id="view-calendar" class="view-section hidden h-full flex gap-4">
+                <div class="flex-1 glass-panel p-8 h-full flex flex-col">
+                    <div class="border-b pb-4 mb-6 flex justify-between items-center shrink-0">
+                        <h2 class="font-label-caps text-14 text-primary uppercase tracking-widest flex items-center gap-2">
+                            <span class="material-symbols-outlined">calendar_month</span>
+                            <span id="cal-title">Month Year</span>
+                        </h2>
+                        <div class="flex items-center gap-2">
+                            <button id="cal-prev" class="btn-icon"><span class="material-symbols-outlined">chevron_left</span></button>
+                            <button id="cal-today" class="btn-today">TODAY</button>
+                            <button id="cal-next" class="btn-icon"><span class="material-symbols-outlined">chevron_right</span></button>
+                        </div>
+                    </div>
+                    <div class="flex-1 flex flex-col">
+                        <div class="grid grid-cols-7 border border-b-0 bg-surface-container-high">
+                            <div class="p-2 text-center font-label-caps text-11 font-bold text-on-surface-variant uppercase border-r">SUN</div>
+                            <div class="p-2 text-center font-label-caps text-11 font-bold text-on-surface-variant uppercase border-r">MON</div>
+                            <div class="p-2 text-center font-label-caps text-11 font-bold text-on-surface-variant uppercase border-r">TUE</div>
+                            <div class="p-2 text-center font-label-caps text-11 font-bold text-on-surface-variant uppercase border-r">WED</div>
+                            <div class="p-2 text-center font-label-caps text-11 font-bold text-on-surface-variant uppercase border-r">THU</div>
+                            <div class="p-2 text-center font-label-caps text-11 font-bold text-on-surface-variant uppercase border-r">FRI</div>
+                            <div class="p-2 text-center font-label-caps text-11 font-bold text-on-surface-variant uppercase">SAT</div>
+                        </div>
+                        <div class="grid grid-cols-7 flex-1" id="cal-grid" style="grid-template-rows: repeat(6, 1fr); min-height: 0;">
+                            <!-- Grid injected -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-[256px] glass-panel p-6 h-full shrink-0 flex flex-col gap-8 hidden lg:flex" style="width: 256px;">
+                    <div>
+                        <h3 class="font-label-caps text-11 font-bold tracking-wider text-on-surface-variant uppercase border-b pb-2 mb-4">COLOR LEGEND</h3>
+                        <div class="flex flex-col gap-3 font-code text-12 text-on-surface">
+                            <div class="flex items-center gap-2">
+                                <div class="w-[12px] h-[12px] rounded-full bg-error" style="width:12px; height:12px;"></div>
+                                <span>High Priority / Dev</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-[12px] h-[12px] rounded-full bg-secondary" style="width:12px; height:12px;"></div>
+                                <span>Automation</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-[12px] h-[12px] rounded-full bg-surface-container-high border" style="width:12px; height:12px;"></div>
+                                <span>Normal Task</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-label-caps text-11 font-bold tracking-wider text-on-surface-variant uppercase border-b pb-2 mb-4 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-14">info</span> INTEGRATION
+                        </h3>
+                        <p class="font-code text-11 text-outline" style="line-height: 1.6;">Tasks added on the Weekly Flow (or dashboard) automatically sync here based on their scheduled date.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: WEALTH VAULT -->
+            <section id="view-wealth" class="view-section hidden h-full flex flex-col">
+                <div class="mb-6 flex items-center gap-2 shrink-0">
+                    <span class="material-symbols-outlined text-outline">account_balance_wallet</span>
+                    <h2 class="font-label-caps text-14 text-outline tracking-widest uppercase">Wealth Vault</h2>
+                </div>
+                <div class="grid grid-cols-12 gap-8 flex-1 overflow-hidden">
+                    <!-- Left Col -->
+                    <div class="col-span-4 flex flex-col gap-6">
+                        <!-- Balance Card -->
+                        <div class="glass-panel p-6">
+                            <h3 class="font-code text-11 tracking-wider text-outline uppercase border-b border-outline-variant pb-2 mb-4">Current Balance</h3>
+                            <div class="flex items-center gap-4">
+                                <span style="font-size: 32px;">💰</span>
+                                <span class="font-bold text-40 text-on-surface">₹<span id="wealth-balance">0.00</span></span>
+                            </div>
+                        </div>
+                        
+                        <!-- Form -->
+                        <div class="glass-panel p-6 flex-1 flex flex-col">
+                            <h3 id="wealth-form-title" class="font-label-caps text-11 tracking-wider text-outline uppercase border-b border-outline-variant pb-2 mb-4 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-14">add_circle</span> Log Transaction
+                            </h3>
+                            
+                            <div class="flex flex-col gap-4 flex-1 mt-2">
+                                <div>
+                                    <label class="font-label-caps text-10 text-outline mb-1 block">Amount</label>
+                                    <div class="wealth-amount-wrapper">
+                                        <span class="wealth-amount-symbol">₹</span>
+                                        <input type="number" id="wealth-amount" class="input-field wealth-amount-input" placeholder="0.00">
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="font-label-caps text-10 text-outline mb-1 block">Type</label>
+                                    <div class="transaction-toggle-container">
+                                        <div class="transaction-toggle-slider" id="transaction-type-slider"></div>
+                                        <label class="transaction-toggle-option active" id="toggle-opt-expenditure">
+                                            <input type="radio" name="wealth-type" value="EXPENDITURE" checked class="hidden-radio">
+                                            <span>EXPENDITURE</span>
+                                        </label>
+                                        <label class="transaction-toggle-option" id="toggle-opt-income">
+                                            <input type="radio" name="wealth-type" value="INCOME" class="hidden-radio">
+                                            <span>INCOME</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="font-label-caps text-10 text-outline mb-1 block">Category</label>
+                                    <select id="wealth-category" class="input-field text-on-surface">
+                                        <option value="Food">Food</option>
+                                        <option value="Dev Tool">Dev Tool</option>
+                                        <option value="Freelance">Freelance</option>
+                                        <option value="Tech Hardware">Tech Hardware</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="font-label-caps text-10 text-outline mb-1 block">Description</label>
+                                    <input type="text" id="wealth-desc" class="input-field" placeholder="What was this for?">
+                                </div>
+                            </div>
+                            
+                            <button id="wealth-save" class="btn mt-6 w-full font-label-caps text-12 tracking-widest" style="background-color: var(--primary); color: var(--on-primary); border-radius: 4px;">SAVE</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Col -->
+                    <div class="col-span-8 glass-panel p-6 flex flex-col h-full">
+                        <h3 class="font-label-caps text-11 tracking-wider text-outline uppercase border-b border-outline-variant pb-2 mb-4 flex items-center gap-2 shrink-0">
+                            <span class="material-symbols-outlined text-14">receipt_long</span> Statement History
+                        </h3>
+                        
+                        <div class="grid grid-cols-12 gap-2 pb-2 border-b border-outline-variant font-code text-10 text-outline uppercase tracking-wider mb-2 shrink-0">
+                            <div class="col-span-2">Date</div>
+                            <div class="col-span-2">Category</div>
+                            <div class="col-span-2">Type</div>
+                            <div class="col-span-3">Description</div>
+                            <div class="col-span-2 text-right">Amount</div>
+                            <div class="col-span-1"></div>
+                        </div>
+                        
+                        <div id="wealth-history" class="flex-1 overflow-y-auto custom-scrollbar pr-2 flex flex-col gap-2">
+                            <!-- Logs injected here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: HABITS -->
+            <section id="view-habits" class="view-section hidden h-full flex flex-col">
+                <div class="mb-6 flex items-center gap-2 shrink-0">
+                    <span class="material-symbols-outlined text-outline">rebase_edit</span>
+                    <h2 class="font-label-caps text-14 text-outline tracking-widest uppercase">Habit Tracker</h2>
+                </div>
+                
+                <div class="flex-1 overflow-y-auto pr-2 custom-scrollbar flex flex-col gap-8">
+                    <!-- Current Tracker (Grid Box Layout) -->
+                    <div>
+                        <h3 class="font-label-caps text-11 tracking-wider text-outline uppercase mb-4">Daily Habit Pulse</h3>
+                        <div id="habit-cards" class="habits-grid-container">
+                            <!-- Cards Injected dynamically, including the dashed "+" card -->
+                        </div>
+                    </div>
+
+                    <!-- Consistency Matrix -->
+                    <div class="flex-1">
+                        <h3 class="font-label-caps text-11 tracking-wider text-outline uppercase mb-4 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-14">grid_on</span> Consistency Matrix
+                        </h3>
+                        <div class="glass-panel p-6 flex flex-col gap-6" id="habit-matrix">
+                            <!-- Matrix Rows Injected -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: SETTINGS -->
+            <section id="view-settings" class="view-section hidden h-full flex flex-col px-4 pt-4">
+                <div class="grid grid-cols-12 gap-6 h-full overflow-y-auto custom-scrollbar">
+                    
+                    <!-- Left Column: User Profile & Security -->
+                    <div class="col-span-6 flex flex-col gap-6">
+                        <!-- Profile Card -->
+                        <div class="glass-panel p-6">
+                            <h3 class="font-label-caps text-11 tracking-wider text-primary uppercase border-b border-outline-variant pb-2 mb-6 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-14">account_circle</span> Identity Profile
+                            </h3>
+                            
+                            <div class="flex flex-col gap-4">
+                                <div>
+                                    <label class="font-label-caps text-10 text-outline mb-1 block">Username</label>
+                                    <div class="font-code text-14 text-on-surface p-3 bg-surface-container border border-outline-variant rounded" id="settings-username">
+                                        Loading...
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="font-label-caps text-10 text-outline mb-1 block">Current Passphrase</label>
+                                    <div class="relative flex items-center">
+                                        <input type="password" id="settings-password-display" readonly class="input-field text-outline font-code" value="••••••••" style="padding-right: 48px; border-color: var(--outline-variant); cursor: default;">
+                                        <button type="button" id="btn-toggle-settings-pw" class="absolute right-3 text-outline hover:text-primary transition-colors cursor-pointer" style="background: none; border: none; padding: 0;">
+                                            <span class="material-symbols-outlined text-20">visibility</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Change Password Card -->
+                        <div class="glass-panel p-6">
+                            <h3 class="font-label-caps text-11 tracking-wider text-primary uppercase border-b border-outline-variant pb-2 mb-6 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-14">lock_reset</span> Change Passphrase
+                            </h3>
+                            
+                            <form id="form-change-password" class="flex flex-col gap-4">
+                                <div>
+                                    <label class="font-label-caps text-10 text-outline mb-1 block">New Passphrase</label>
+                                    <input type="password" id="new-passphrase" required class="input-field" placeholder="Enter new passphrase">
+                                </div>
+                                <div>
+                                    <label class="font-label-caps text-10 text-outline mb-1 block">Confirm Passphrase</label>
+                                    <input type="password" id="confirm-passphrase" required class="input-field" placeholder="Confirm new passphrase">
+                                </div>
+                                <p id="change-pw-message" class="text-12 hidden mt-1"></p>
+                                <button type="submit" class="btn w-full font-label-caps text-11 tracking-widest uppercase mt-2" style="background-color: var(--primary); color: var(--on-primary);">
+                                    Update Passphrase
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Data Management & Session -->
+                    <div class="col-span-6 flex flex-col gap-6">
+                        <!-- Preferences Card -->
+                        <div class="glass-panel p-6">
+                            <h3 class="font-label-caps text-11 tracking-wider text-primary uppercase border-b border-outline-variant pb-2 mb-6 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-14">tune</span> Preferences
+                            </h3>
+                            
+                            <div>
+                                <label class="font-label-caps text-10 text-outline mb-1 block">Clock Time Format</label>
+                                <div class="transaction-toggle-container" id="clock-format-toggle-container">
+                                    <div class="transaction-toggle-slider" id="clock-format-slider" style="width: calc(50% - 4px); background: linear-gradient(135deg, var(--primary) 0%, rgba(0, 219, 233, 0.8) 100%); box-shadow: 0 0 10px rgba(0, 219, 233, 0.3);"></div>
+                                    <label class="transaction-toggle-option active" id="toggle-clock-12h">
+                                        <input type="radio" name="clock-format" value="12h" checked class="hidden-radio">
+                                        <span>12 HOUR</span>
+                                    </label>
+                                    <label class="transaction-toggle-option" id="toggle-clock-24h">
+                                        <input type="radio" name="clock-format" value="24h" class="hidden-radio">
+                                        <span>24 HOUR</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Danger Zone -->
+                        <div class="glass-panel p-6 border-error/30" style="border-color: rgba(255, 51, 102, 0.2);">
+                            <h3 class="font-label-caps text-11 tracking-wider text-error uppercase border-b border-outline-variant pb-2 mb-6 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-14">warning</span> Danger Zone
+                            </h3>
+                            
+                            <div class="flex flex-col gap-4">
+                                <p class="font-code text-11 text-outline" style="line-height: 1.6;">
+                                    Clearing all tasks will permanently purge all standard tasks and scheduled flow logs associated with this identity. This action is irreversible.
+                                </p>
+                                <button type="button" id="btn-clear-tasks" class="btn w-full font-label-caps text-11 tracking-widest uppercase" style="background-color: rgba(255, 51, 102, 0.1); color: var(--error); border: 1px solid rgba(255, 51, 102, 0.3); transition: all 0.2s;">
+                                    Clear All Tasks
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Session Control -->
+                        <div class="glass-panel p-6">
+                            <h3 class="font-label-caps text-11 tracking-wider text-outline uppercase border-b border-outline-variant pb-2 mb-6 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-14">logout</span> Terminate Session
+                            </h3>
+                            
+                            <div class="flex flex-col gap-4">
+                                <p class="font-code text-11 text-outline" style="line-height: 1.6;">
+                                    Log out of this session. You will be redirected to the authentication gateway and your local identity token will be purged.
+                                </p>
+                                <button type="button" onclick="logout()" class="btn w-full font-label-caps text-11 tracking-widest uppercase" style="background-color: var(--surface-container-highest); color: var(--on-surface); border: 1px solid var(--outline); transition: all 0.2s;">
+                                    Logout Profile
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Unified Task Modal (Pop-up) -->
+    <div id="task-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm" style="background-color: rgba(9, 11, 14, 0.8);">
+        <div class="glass-panel p-6 w-full max-w-md flex flex-col gap-4 relative animate-pulse-once shadow-2xl">
+            <!-- Modal Header -->
+            <div class="flex justify-between items-center border-b border-outline-variant pb-3 mb-2">
+                <h3 id="task-modal-title" class="font-label-caps text-12 font-bold tracking-widest text-primary uppercase">Create New Task</h3>
+                <button type="button" id="btn-close-task-modal" class="text-outline hover:text-error transition-colors cursor-pointer" style="background: none; border: none; padding: 0;">
+                    <span class="material-symbols-outlined text-20">close</span>
+                </button>
+            </div>
+            
+            <!-- Modal Form -->
+            <form id="form-task-modal" class="flex flex-col gap-4">
+                <input type="hidden" id="task-modal-id">
+                <input type="hidden" id="task-modal-date">
+                
+                <div>
+                    <label class="font-label-caps text-10 text-outline mb-1 block">Task Name</label>
+                    <input type="text" id="task-modal-name" required class="input-field w-full" placeholder="e.g. Align stylesheet rules">
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="flex flex-col gap-1">
+                        <label class="font-label-caps text-10 text-outline mb-1 block">Start Time</label>
+                        <div class="flex gap-1">
+                            <select id="task-modal-start-hour" class="input-field text-on-surface" style="flex: 1; min-width: 0; padding-left: 4px; padding-right: 4px; font-size: 11px;">
+                                <option value="">HH</option>
+                                <option value="01">01</option>
+                                <option value="02">02</option>
+                                <option value="03">03</option>
+                                <option value="04">04</option>
+                                <option value="05">05</option>
+                                <option value="06">06</option>
+                                <option value="07">07</option>
+                                <option value="08">08</option>
+                                <option value="09">09</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                            </select>
+                            <select id="task-modal-start-minute" class="input-field text-on-surface" style="flex: 1; min-width: 0; padding-left: 4px; padding-right: 4px; font-size: 11px;">
+                                <option value="">MM</option>
+                                <option value="00">00</option>
+                                <option value="05">05</option>
+                                <option value="10">10</option>
+                                <option value="15">15</option>
+                                <option value="20">20</option>
+                                <option value="25">25</option>
+                                <option value="30">30</option>
+                                <option value="35">35</option>
+                                <option value="40">40</option>
+                                <option value="45">45</option>
+                                <option value="50">50</option>
+                                <option value="55">55</option>
+                            </select>
+                            <select id="task-modal-start-ampm" class="input-field text-on-surface" style="width: 50px; padding-left: 4px; padding-right: 4px; font-size: 11px;">
+                                <option value="AM">AM</option>
+                                <option value="PM">PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col gap-1">
+                        <label class="font-label-caps text-10 text-outline mb-1 block">End Time (Optional)</label>
+                        <div class="flex gap-1">
+                            <select id="task-modal-end-hour" class="input-field text-on-surface" style="flex: 1; min-width: 0; padding-left: 4px; padding-right: 4px; font-size: 11px;">
+                                <option value="">HH</option>
+                                <option value="01">01</option>
+                                <option value="02">02</option>
+                                <option value="03">03</option>
+                                <option value="04">04</option>
+                                <option value="05">05</option>
+                                <option value="06">06</option>
+                                <option value="07">07</option>
+                                <option value="08">08</option>
+                                <option value="09">09</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                            </select>
+                            <select id="task-modal-end-minute" class="input-field text-on-surface" style="flex: 1; min-width: 0; padding-left: 4px; padding-right: 4px; font-size: 11px;">
+                                <option value="">MM</option>
+                                <option value="00">00</option>
+                                <option value="05">05</option>
+                                <option value="10">10</option>
+                                <option value="15">15</option>
+                                <option value="20">20</option>
+                                <option value="25">25</option>
+                                <option value="30">30</option>
+                                <option value="35">35</option>
+                                <option value="40">40</option>
+                                <option value="45">45</option>
+                                <option value="50">50</option>
+                                <option value="55">55</option>
+                            </select>
+                            <select id="task-modal-end-ampm" class="input-field text-on-surface" style="width: 50px; padding-left: 4px; padding-right: 4px; font-size: 11px;">
+                                <option value="">--</option>
+                                <option value="AM">AM</option>
+                                <option value="PM">PM</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="font-label-caps text-10 text-outline mb-1 block">Color Tag</label>
+                    <select id="task-modal-color" class="input-field w-full text-on-surface">
+                        <option value="">Default (Cyan)</option>
+                        <option value="#FF3366">High Priority (Red)</option>
+                        <option value="#33FF00">Accent (Green)</option>
+                        <option value="#B162FF">Special (Purple)</option>
+                        <option value="#00DBE9">Normal (Blue/Cyan)</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="font-label-caps text-10 text-outline mb-1 block">Description</label>
+                    <textarea id="task-modal-desc" class="input-field w-full custom-scrollbar" style="height: 80px; resize: none; padding-top: 10px;" placeholder="Add details or notes..."></textarea>
+                </div>
+                
+                <div class="flex items-center gap-2 py-1">
+                    <input type="checkbox" id="task-modal-is-routine" class="cursor-pointer" style="width: 16px; height: 16px; accent-color: var(--primary);">
+                    <label for="task-modal-is-routine" class="font-label-caps text-10 text-outline cursor-pointer select-none">Mark as Routine</label>
+                </div>
+
+                <div id="task-modal-routine-options" class="hidden flex flex-col gap-4 border-t border-outline-variant pt-3 mt-1">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="font-label-caps text-10 text-outline mb-1 block">From Date</label>
+                            <input type="date" id="task-modal-routine-start-date" class="input-field w-full text-on-surface">
+                        </div>
+                        <div>
+                            <label class="font-label-caps text-10 text-outline mb-1 block">To Date</label>
+                            <input type="date" id="task-modal-routine-end-date" class="input-field w-full text-on-surface">
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="font-label-caps text-10 text-outline mb-1 block">From Time</label>
+                            <input type="text" id="task-modal-routine-start-time" class="input-field w-full" placeholder="e.g. 10:00 AM or 14:00">
+                        </div>
+                        <div>
+                            <label class="font-label-caps text-10 text-outline mb-1 block">To Time</label>
+                            <input type="text" id="task-modal-routine-end-time" class="input-field w-full" placeholder="e.g. 11:30 AM or 15:30">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="font-label-caps text-10 text-outline mb-1 block">Frequency</label>
+                        <select id="task-modal-routine-frequency" class="input-field w-full text-on-surface">
+                            <option value="everyday">Everyday</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="flex gap-4 mt-2 justify-end">
+                    <button type="button" id="btn-cancel-task-modal" class="btn uppercase text-11 tracking-widest font-label-caps" style="background-color: var(--surface-container-highest); color: var(--on-surface); border: 1px solid var(--outline);">Cancel</button>
+                    <button type="submit" class="btn uppercase text-11 tracking-widest font-label-caps" style="background-color: var(--primary); color: var(--on-primary);">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Unified Habit Modal (Pop-up) -->
+    <div id="habit-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm" style="background-color: rgba(9, 11, 14, 0.8);">
+        <div class="glass-panel p-6 w-full max-w-md flex flex-col gap-4 relative animate-pulse-once shadow-2xl">
+            <!-- Modal Header -->
+            <div class="flex justify-between items-center border-b border-outline-variant pb-3 mb-2">
+                <h3 class="font-label-caps text-12 font-bold tracking-widest text-primary uppercase">Track New Habit</h3>
+                <button type="button" id="btn-close-habit-modal" class="text-outline hover:text-error transition-colors cursor-pointer" style="background: none; border: none; padding: 0;">
+                    <span class="material-symbols-outlined text-20">close</span>
+                </button>
+            </div>
+            
+            <!-- Modal Form -->
+            <form id="form-habit-modal" class="flex flex-col gap-4">
+                <div>
+                    <label class="font-label-caps text-10 text-outline mb-1 block">Habit Name</label>
+                    <input type="text" id="habit-modal-name" required class="input-field w-full" placeholder="e.g. Code for 2 hours">
+                </div>
+                
+                <div>
+                    <label class="font-label-caps text-10 text-outline mb-1 block">Scheduled Time (Optional)</label>
+                    <input type="text" id="habit-modal-time" class="input-field w-full" placeholder="e.g. 08:00 AM or 18:30">
+                </div>
+
+                <div>
+                    <label class="font-label-caps text-10 text-outline mb-1 block">Color Tag</label>
+                    <div class="flex gap-3 mt-2">
+                        <label class="relative cursor-pointer">
+                            <input type="radio" name="habit-modal-color" value="#00DBE9" checked class="hidden-radio-color">
+                            <span class="color-swatch-modal" style="background-color: #00DBE9; color: #00DBE9;"></span>
+                        </label>
+                        <label class="relative cursor-pointer">
+                            <input type="radio" name="habit-modal-color" value="#33FF00" class="hidden-radio-color">
+                            <span class="color-swatch-modal" style="background-color: #33FF00; color: #33FF00;"></span>
+                        </label>
+                        <label class="relative cursor-pointer">
+                            <input type="radio" name="habit-modal-color" value="#B162FF" class="hidden-radio-color">
+                            <span class="color-swatch-modal" style="background-color: #B162FF; color: #B162FF;"></span>
+                        </label>
+                        <label class="relative cursor-pointer">
+                            <input type="radio" name="habit-modal-color" value="#FF3366" class="hidden-radio-color">
+                            <span class="color-swatch-modal" style="background-color: #FF3366; color: #FF3366;"></span>
+                        </label>
+                        <label class="relative cursor-pointer">
+                            <input type="radio" name="habit-modal-color" value="#FFCC00" class="hidden-radio-color">
+                            <span class="color-swatch-modal" style="background-color: #FFCC00; color: #FFCC00;"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="flex gap-4 mt-2 justify-end">
+                    <button type="button" id="btn-cancel-habit-modal" class="btn uppercase text-11 tracking-widest font-label-caps" style="background-color: var(--surface-container-highest); color: var(--on-surface); border: 1px solid var(--outline);">Cancel</button>
+                    <button type="submit" class="btn uppercase text-11 tracking-widest font-label-caps" style="background-color: var(--primary); color: var(--on-primary);">Track Habit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Day Tasks Detail Modal (Pop-up) -->
+    <div id="day-tasks-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm" style="background-color: rgba(9, 11, 14, 0.8);">
+        <div class="glass-panel p-6 w-full max-w-md flex flex-col gap-4 relative animate-pulse-once shadow-2xl">
+            <!-- Modal Header -->
+            <div class="flex justify-between items-center border-b border-outline-variant pb-3 mb-2">
+                <div>
+                    <h3 id="day-tasks-modal-title" class="font-label-caps text-12 font-bold tracking-widest text-primary uppercase">Tasks for Day</h3>
+                    <p id="day-tasks-modal-subtitle" class="font-code text-10 text-outline uppercase mt-1">Date: 2026-06-01</p>
+                </div>
+                <button type="button" id="btn-close-day-tasks-modal" class="text-outline hover:text-error transition-colors cursor-pointer" style="background: none; border: none; padding: 0;">
+                    <span class="material-symbols-outlined text-20">close</span>
+                </button>
+            </div>
+            
+            <!-- Tasks List -->
+            <div class="flex-1 max-h-[300px] overflow-y-auto custom-scrollbar pr-1">
+                <ul id="day-tasks-modal-list" class="flex flex-col gap-2">
+                    <!-- Dynamic tasks list injected here -->
+                </ul>
+            </div>
+            
+            <!-- Modal Footer Controls -->
+            <div class="flex gap-4 mt-2 justify-between border-t border-outline-variant pt-3">
+                <button type="button" id="btn-add-task-day-modal" class="btn font-label-caps text-11 tracking-widest uppercase flex items-center gap-1" style="background-color: var(--primary); color: var(--on-primary); height: 38px;">
+                    <span class="material-symbols-outlined text-14">add</span> Add Task
+                </button>
+                <button type="button" id="btn-close-day-tasks-footer" class="btn uppercase text-11 tracking-widest font-label-caps" style="background-color: var(--surface-container-highest); color: var(--on-surface); border: 1px solid var(--outline); height: 38px;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js?v=24"></script>
+</body>
+</html>

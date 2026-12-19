@@ -1,0 +1,30 @@
+# Prime Node Automations — Full Technical Documentation
+
+> Prime Node Automations translates natural language ideas into deployable web applications, high-converting landing pages, and automated workflows in seconds. Zero coding required.
+
+## Overview & Product Architecture
+
+Prime Node Automations is a high-concurrency visual engineering system built on React 19, Next.js 15 App Router, Express, and PostgreSQL. It enables users to describe visual layouts, database schemas, and multi-app integration pipelines in plain English.
+
+### Three Core Engines
+
+1. **Web Applications (Engine 01)**:
+   - Scaffold relational database schemas (PostgreSQL / Supabase).
+   - User authentication middleware (Clerk, Auth0, JWT).
+   - Stripe payment checkout webhooks and subscription management.
+
+2. **Digital Landing Pages (Engine 02)**:
+   - 1-click A/B testing variant generation (+42% conversion optimization).
+   - AI copywriting and conversion layout synthesizer.
+   - High-concurrency static edge CDN rendering with sub-second LCP (< 0.8s).
+
+3. **AI Automations (Engine 03)**:
+   - Natural language DAG visual workflow builder.
+   - AI PDF document & invoice parser (Gmail to Notion / Slack / Airtable).
+   - Custom webhooks and background CRON scheduling.
+
+## Technical Specifications & Performance
+
+- **Lighthouse Rating**: 100/100 across Performance, Accessibility, Best Practices, SEO, and Agentic Browsing.
+- **Core Web Vitals**: Sub-second LCP (Largest Contentful Paint), 0ms Total Blocking Time, and 0.00 Cumulative Layout Shift (CLS).
+- **Security & Hosting**: Instant SSL certificate provisioning, serverless edge routing across 300+ cities, and 100% full source code ownership.

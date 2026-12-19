@@ -1,0 +1,54 @@
+{
+  "12345": {
+    "folders": [],
+    "files": {}
+  },
+  "user1": {
+    "folders": [
+      "my pics",
+      "my watch",
+      "all the stars"
+    ],
+    "files": {
+      "1772334996704-clock design.png": "my pics",
+      "1772335002388-best_wallpapers_for_windows_10_and_11_____by_fahadnabil09_dfg1rb0.jpg": "my watch",
+      "1772343435161-All_The_Stars_-_Kendrick_Lamar_SZA_(mp3.pm).mp3": "my watch"
+    }
+  },
+  "test": {
+    "folders": [
+      "NewFolder"
+    ],
+    "files": {
+      "1772341303128-test-doc.txt": "NewFolder"
+    }
+  },
+  "Bharadwaj@2008": {
+    "folders": [],
+    "files": {}
+  },
+  "Neeraj@2010": {
+    "folders": [],
+    "files": {}
+  },
+  "Admin@777": {
+    "folders": [],
+    "files": {}
+  },
+  "cloud": {
+    "folders": [],
+    "files": {}
+  },
+  "dummyuser": {
+    "folders": [],
+    "files": {}
+  },
+  "testuser": {
+    "folders": [],
+    "files": {}
+  },
+  "NewAdmin@777": {
+    "folders": [],
+    "files": {}
+  }
+}

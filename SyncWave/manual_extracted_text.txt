@@ -1,0 +1,550 @@
+Gayatri Vidya Parishad College of Engineering (Autonomous)
+Approved by AICTE, Affiliated to JNTUK, Kakinada
+Accredited by NBA & NAAC with “A” Grade with a CGPA of 3.14/4.00
+Madhurawada, Visakhapatnam-530048 [IMAGES: rId7]
+Skill based Lab Elective Manual
+for
+PCB Designing
+(Course code: 20EC11S2)
+Academic Year 2021-2022
+B.Tech. III Semester
+PEO-Program Educational Objectives
+Pursue successful careers or higher studies in Electronics and Communication engineeringwith morals and ethics through their strong foundation in mathematics, science and engineering
+Analyze and design appropriate solutions for socially relevant problems by using current engineering techniques and tools
+Engage in professional development through effective communication, team work and lifelong learning.
+PSO-Program Specific Outcomes
+Specify, analyze, design, prototype and test electronic systems that perform analog and digital signal processing.
+Analyze and design wired and wireless/RF communication systems
+Specify, design and implement prototype HW/SW for VLSI and Embedded Systems
+PO-Program outcomes
+Graduates will be able to apply the knowledge of mathematics, science, engineering fundamentals to solve complex electronics and communication engineering problems.
+Graduates will attain the capability to identify, formulate and analyse problems related to electronics and communication engineering and substantiate the conclusions using the first principles of sciences and engineering.
+Graduates will be in a position to design solutions for electronics and communication engineering problems and design system components and processes that meet the specified needs with appropriate consideration for public health and safety.
+Graduates will be able to perform analysis and interpretation of data by using research methods such as design of experiments to synthesize the information and to provide valid conclusions.
+Graduates will be able to select and apply appropriate techniques from the available resources and modern electronics and communication engineering and software tools, and will be able to predict and model complex engineering activities with an understanding of the practical limitations.
+Graduates will be able to carry out their professional practice in electronics and communication engineering by appropriately considering and weighing the issues related to society and culture and the consequent responsibilities.
+Graduates will be able to understand the impact of the professional engineering solutions on environmental safety and legal issues.
+Graduates will transform into responsible citizens by resorting to professional ethics and norms of the engineering practice. Graduates will be able to function effectively in individual capacity as well as a member in diverse teams and in multidisciplinary streams. Graduates will be able to function effectively in individual capacity as well as a member in diverse teams and in multidisciplinary streams. Graduates will transform into responsible citizens by resorting to professional ethics and norms of the engineering practice.
+Graduates will be able to function effectively in individual capacity as well as a member in diverse teams and in multidisciplinary streams.
+Graduates will be able to communicate fluently on complex engineering activities with the engineering community and society, and will be able to prepare reports and make presentations effectively.
+Graduates will be able to demonstrate knowledge and understanding of the engineering and management principles and apply the same while managing projects in multidisciplinary environments.
+Graduates will engage themselves in independent and life-long learning in the broadest context of technological change while continuing professional practice in their specialized areas of electronics and communication engineering.The main objective of this lab is tomake the students focus on implementation of DSP algorithms
+CO
+Course outcomes
+Cognitive level
+CO1
+Learn Component placement on a Schematic.
+Analyze
+CO2
+Make Connections with Proper Line width.
+Design
+CO3
+Make the PCB.
+Apply
+CO4
+Learn Soldering of various components.
+Analyze
+CO5
+Test the output using CRO.
+Evaluate
+Course Outcome-PO matrix
+CO
+PO1
+PO2
+PO3
+PO4
+PO5
+PO6
+PO7
+PO8
+PO9
+PO10
+PO11
+PO12
+CO1
+S
+S
+S
+S
+CO2
+S
+S
+S
+S
+CO3
+S
+S
+S
+S
+CO4
+S
+S
+S
+S
+CO5
+S
+S
+S
+S
+S - Strongly correlated, M - Moderately correlated, Blank - No correlation
+Contents
+1. Introduction to PCB and EDA Tools.2. Schematic Creation and simulation of an electronic circuit.3. Mapping Components of an electronic circuit.4. Set Parameters for PCs Design.5. Laying Tracks on PCB.6. Create PCB Layout of an Electronic Circuit.7. Create Device Model and simulation.8. Create PCB Layout of a Common Emitter Amplifier.9. Create PCB Layout of a Astable Multivibrator.10. Create PCB Layout of a Voltage Regulator.11. Create PCB Layout of a Galvanic isolation circuit.12. Printing on PCB.13. Etching and Drilling on PCB.14. Soldering PCB.15. Testing of an Electronic Circuit-1 on PCB.16. Testing of an Electronic Circuit-2 on PCB.
+Introduction to e-Sim
+eSim (formerly known as Oscad/FreeEDA) is an integrated open-source EDA tool for circuit design, simulation, analysis and PCB design, developed by the FOSSEE team at IIT Bombay using open-source software, such as KiCad, Ngspice, Python and Scilab. One may draw a circuit using KiCad, create a netlist and simulate using Ngspice. One may also do PCB design and generate Gerber files. One may add models and subcircuits. One may also generate differential equations of analog circuits and solve them through Scilab. eSim runs on Ubuntu Linux and Windows 7/8/10 (32-bit/64-bit).
+The resources (e-book, eSim software, examples and the Spoken Tutorials) are all available for free download from the website.
+Visit: http://esim.fossee.in
+ [IMAGES: rId9]
+Note: While installing deactivate antivirus. Run as administrator.
+After installation, verify whether eSim is properly installed by using the following procedure:
+1.Double click on eSim. The first window that appears is the workspace dialog as shown in Fig. [IMAGES: rId10]
+The default workspace is eSim-Workspace under home directory. To select a new workspace location, use the browse option. Do not select a location which has a space character or special character(s).
+If you select the set default click-box, then the chosen location will be set as default workspace and the dialog box won’t appear next time you launch eSim.
+The main graphic window of eSim is as shown in Fig.
+ [IMAGES: rId11, rId12]
+Click on ‘Open project’ in top tool bar using following path or locate esim folder.
+C:\FOSSEE\eSim\Examples\Halfwave_Rectifier
+Press Select folder.
+Double click on Halfwave Rectifier project. Click on ‘Open Schematic’ in the left tool bar. The schematic editor (known as Eschema) is displayed as shown in figure.
+ [IMAGES: rId15]
+The important tools in the top toolbar, left tool bar and Right tool bar are shown in figure.
+ [IMAGES: rId16, rId17, rId18]
+Place cursor on the screen and press Alt+F1 to Zoom in. Press Alt+F2 to Zoom out. In top tool bar, Click on View>Fit to screen. Similarly, some frequently used hotkeys, along with their functions, are given below:
+•F1 - Zoom in
+•F2 - Zoom out
+•Ctrl + Z - Undo
+•Delete - Delete item
+•M - Move item
+•C - Copy item
+•A - Add/place component
+•P - Place power component
+•R - Rotate item
+•X - Mirror component about X axis
+•Y - Mirror component about Y axis
+•E - Edit schematic component
+•W - Place wire
+•T - Add text
+•S - Add sheet
+Note: Both lower and upper-case keys will work as hotkeys.
+Minimize the Schematic. In the project window, click on simulation button. This will simulate the circuit. Then ngspice terminal window, ngspice plot window and python plot window are displayed.
+Come to python plot window, put tick mark at nodes ‘in’ and ‘out’ to measure voltages. To measure currents, put tick mark at branches.
+Press ‘plot’
+EXP1:Introduction to PCB and EDA tools
+Schematic Creation
+The first step in the design of an electronic system is the design of its circuit. This circuit is usually created using a Schematic Editor and is called a Schematic. eSim uses Eeschemaas its schematic editor. Eeschema is the schematic editor of KiCad. It is a powerful schematic editor software. It allows the creation and modification of components and symbol libraries and supports multiple hierarchical layers of printed circuit design.
+eSim component libraries
+eSim schematic editor has a huge collection of components. As Eeschema is meant to be a schematic editor to create circuits for PCB, Eeschema lacks some components that are necessary for simulation (e.g. probes(plot v and current sources). A set of component libraries has been created with such components under the label eSim *. These libraries are Ngspice compatible. If one is using eSim only for designing a PCB, then one might not need these libraries. However, these libraries are essential if one needs to simulate one’s circuit. Hereafter, we will refer to these libraries as eSim libraries to distinguish them from libraries already present in Eeschema (Eeschema libraries) as shown in figure
+ [IMAGES: rId22]
+The following list shows the various eSim component libraries.
+eSimAnalog- Contains Ngspiceanalog models such as aswitch(analog switch), summer(adder model), Transfo(Transformer), zener.
+eSimDevices- Includes elementary components like resistor, capacitor, transistor, MosFet.
+eSimDigital- Includes Ngspice digital models such as basic gates (AND, OR, NOR,NAND,XOR), filpflops (SR, D, JK), buffer, inverter.
+eSimHybrid- Includes components like ADC and DAC.
+eSimMiscellaneous- Contains components like ic(used for giving initial conditions in circuit) and port(used in creating subcircuits).
+eSimPlot- Contains plotting components like plot v1 (plot voltage at a node), plot v2 (plot voltage between 2 nodes), plot i2 (plot current through branch), plot log (plot logarithmic voltage at a node).
+eSimPower- Includes power components like DIAC, TRIAC and SCR.
+eSimSources- Contains sources for the circuits like AC voltage source, DC voltage source, sine source and pulse source.
+eSimSubckt- Contains subcircuit components like Op-Amp(UA 741), IC 555, Half adder and full adder.
+eSimUser- A repository for all user created components
+Netlist
+Netlist is a list of components in the schematic along with their connection.
+KiCad-to-Ngspice converter
+This tool converts the netlist generated from the schematic into another netlist which is compatible with Ngspice, the simulator used in eSim.
+The Convert KiCad to Ngspice window consists of five tabs namely Analysis, Source Details, Ngspice Model, Device Modeling and Subcircuits. The details of these tabs are as follows.
+•Analysis: This feature helps the user to enter the parameters for performing different types of analysis such as Operating point analysis, DC analysis, AC analysis, transient analysis, DC Sweep Analysis.
+It has the facility to select the
+–Type of analysis and
+–The simulation parameter values for analysis
+•Source Details:eSim sources are added from eSim Sources library in the schematic. Sources such as SINE, AC, DC, PULSE, PWL are in this library. The parameter values to all the sources added in the schematic can be given through ’Source Details’ tab in the KiCad-To-Ngspice window.
+•NgspiceModel: Ngspice has in-built model such as basic logic gates, flip-flops, gain, summer, buffer, DAC and ADC blocketc. which can be utilised while building a circuit. eSim allows to add and modify Ngspice model parameter through Ngspice Model tab.
+•Device Modeling: Devices like Diode, JFET, MOSFET, IGBT, MOS etc used in the circuit can be modeled using device model libraries. eSim also provides editing and adding new model libraries. While converting KiCad to Ngspice, these library files are added to the corresponding devices used in the circuit.
+•Subcircuits: eSim allows you to build subcircuits. The subcircuits can again have components having subcircuits and so on. This enables users to build commonly used circuits as subcircuits and then use it across circuits. The subcircuits are added to the main circuits using this facility. We can also edit already existing subcircuits.
+Differences between Schematic created for simulation and that for PCB Design
+There are certain differences between the schematic created for simulation and that created for PCB design. We need certain components like plots and current sources for simulation whereas these are not needed for PCB design. For PCB design, we would require connectors (e.g. DB15 and 2 pin connector) for taking signals in and out of the PCB whereas these have no meaning in simulation.
+EXP2:Schematic creation and Simulation of RC Circuit
+Aim:
+Plot the Input and Output Waveform of an RC circuit whose input voltage (Vs) is 10V peak to peak, 50Hz. The values of Resistor (R) and Capacitor(C) are 1kΩand 1µF respectively.
+Apparatus Required:
+A personal computer having aesim tool.
+Procedure:
+Creating a Project: The new project is created by clicking the New icon on the menu bar. The name of the project is given in the pop upwindow (project name should not contain spaces).
+Creating the Schematic: To create the schematic, click on ‘open schematic’ the very first icon of the left tool bar. This will open ESchema.
+To create a schematic in KiCad, we need to place the required components. Click on the icon ‘place component’ on the right toolbar which opens the component library. Click anywhere on the layout then a window appears.TypeeSim_devices, select resistor. click on OK,Resistor will be sticked to cursor ,Press again anywhere on the ESchema  (where you want to place the component).The component will be placed in that location
+Click anywhere on the layout then type eSim_devices in filter field. select capacitor. click on OK, capacitor will be sticked to cursor, Press again anywhere on the ESchema (where you want to place the component). The component will be placed in that location.
+Click anywhere on the layout then, type eSim_Sources in filter field, select sine. Click on OK. Press again anywhere on the ESchema (where you want to place the component).The component will be placed in that location.
+Click anywhere on the layout then, type gnd in filter field, select GND. Click on OK. Press again anywhere on the ESchema (where you want to place the component). The component will be placed in that location
+Click anywhere on the layout then type eSim_plot in filter field, select plot_v1. Click on OK. Press again anywhere on the ESchema (where you want to place the component).The component will be placed in that location
+Select plot_v1 and right click on plot_v1, select copy block, move the cursor to the desired location and click on the layout. Then the plot_v1 will be duplicated.
+Click on Global label in the right toolbar. Label will be sticked to cursor, Press again anywhere on the ESchema (where you want to place the label).A window popup and now enter ‘in’ in text. Press OK.
+Click on Global label in the right toolbar. Label will be sticked to cursor, Press again anywhere on the ESchema (where you want to place the label).A window popup and now enter ‘out’ in text. Press OK.
+After placing all the required components of the simple RC circuit, wiring is done using the ‘Place Wire’ option in the left tool bar and the schematic is drawn as shown in the figure.
+ [IMAGES: rId23]
+Click on ‘Annotate Schematic components’ in the top tool bar. Press Annotate. The components are annotated as shown in the figure. The question marks next to component references in the  above figure have been replaced by unique numbers
+ [IMAGES: rId25]
+The next step is ERC (Electric Rules Check). Click on ‘perform electric run check’ icon which is present in the top tool bar. The window is displayed with errors as shown in the figure.There will be a green arrow pointing to the source of error in the schematic.
+ [IMAGES: rId27]
+Errors 1 and 2 related to global label can be neglected as they are considered as only Labels. The error 3 is due to the GND pin. The GND pin is a power input pin and Eeschema gives this error as there is no power line connected. To correct thiserror, a flag has to be placed indicating that there will be an external power line connected to it.
+Press delete marker option in ERC check tab and press close. To handle error 3, we must connect a flag to GND. To place a power flag, click on the icon ‘place component’ on the right toolbar which opens the component library. Click anywhere on the layout then a window appears. Type pwr_flag, select it. click on OK, pwr_flag will be sticked to cursor, Press again anywhere on the ESchema layout (where you want to place the component). The component will be placed in that location. Connect the flag to GND using ‘place wire’. The schematic is displayed as shown in the figure.
+ [IMAGES: rId25]
+Again, perform ERC check then only two errors are displayed which are global errors we can neglect them now, Press delete markers on that tab now press close.
+To simulate the circuit that has been created, we need to generate its netlist. Netlist is a list of components in the schematic along with their connection.
+Click on generate netlist option on the top toolbar a window opens, select ‘spice’ in options check the default format option and click on ‘generate’ and select the location for saving the file (Do not change the directory while saving). This will be a .cir file.Now the netlist is ready to be simulated.
+Although this netlist is present, it cannot be directly fed to the simulator. Here the KiCad-to-Ngspice converter comes into play. This tool converts the netlist generated from the schematic into another netlist which is compatible with Ngspice, the simulator used in eSim.
+Now, minimize the eeschema  and click on convert kiCad to Ngspice in the left tool bar.Under Analysis tab select ‘Transient’.
+In transient analysis
+Start time 0 sec
+Step time 5ms
+Stop time 30ms
+In source details
+Enter offset value(volts/amps) 0
+Enter amplitude(volts/amps) 5
+Enter Frequency(Hz) 50
+Enter delay time (seconds) 0
+Enter Damping Factor(1/seconds) 0
+Once the values have been entered, press the Convert button. This will generate the .cir.out file in the same project directory. (Note that KiCad to Ngspice Converter can only be used if the KiCad spice netlist .cirfile is already generated.)
+Press OK
+Click on Simulation button on the Left toolbar. Then ngspice terminal, ngspice plot and Python plot window will be opened .Ngspice terminals shows values of DC voltages at the nodes
+Switch to python plot window place tick mark at in and out boxes to display voltages. (If a tick mark is placed at the branches currents will be displayed).Click on plot, then the plot is displayed as shown in the figure.
+ [IMAGES: rId29]
+In python plot window press multimeter to display RMS voltages at ‘in’ and ‘out’ labels.
+RESULT:
+ [IMAGES: rId31]
+EXP3:Mapping components of an electronic circuit
+Aim:
+To Map the components of a 7805 voltage regulator in esim tool.
+Software used: A personal computer having a esim tool.
+Theory:
+The voltage regulator IC 7805 is actually a member of the 78xx series of voltage regulator ICs. It is a fixed linear voltage regulator. The xx present in 78xx represents the value of the fixed output voltage that the particular IC provides. For 7805 IC, it is +5V DC regulated power supply. This regulator IC also adds a provision for a heat sink. The input voltage to this voltage regulator can be up to 35V, and this IC can give a constant 5V for any value of input less than or equal to 35V which is the threshold limit. voltage regulator 7805 has 3 pins their functions below.
+PIN 1-INPUT: The function of this pin is to give the input voltage. It should be in the range of 7V to 35V. We apply an unregulated voltage to this pin for regulation. For 7.2V input, the PIN achieves its maximum efficiency.
+PIN 2-GROUND: We connect the ground to this pin. For output and input, this pin is equally neutral (0V).
+PIN 3-OUTPUT: This pin is used to take the regulated output voltage regulator 7805
+4.Procedure:
+The new project is created by clicking the New icon on the menu bar. The name of the project is given in the window .
+Creating Schematic: To create the schematic, click the very first icon of the left toolbar. This will open KiCad Eeschema.
+After the KiCad window is opened, to create a schematic we need to place the required components the right toolbar which opens the component library.
+After all the required components of the 7805-voltage regulator circuit are placed, wiring is done using the Place Wire
+Next step is to annotate circuit and perform ERC (Electric Rules Check). After completing all the above steps, the final 7805 voltage regulator schematic will look like Fig. 1.
+ [IMAGES: rId32]
+Figure 1: Schematic of 7805 voltage regulator circuit
+Click on generate net list icon and click on spice tab, select default format and click on generate and save in a location. Now KiCad netlist is generated as shown in the Fig. 2
+ [IMAGES: rId33]
+Figure 2:7805 voltage regulator circuit Netlist Generation
+Convert KiCad to Ngspice: After creating KiCad netlist, click on the KiCad-Ngspice converter button. This will open converter window where you can enter details of Analysis, Source values and Device library and sub circuit library as shown in Fig 3.
+ [IMAGES: rId34]
+Figure 3a: 7805 Voltage Regulator Analysis
+ [IMAGES: rId35]
+Figure 3b: 7805 Voltage Regulator Source Details
+ [IMAGES: rId36]
+Figure 3c: 7805 Voltage Regulator Device Modeling
+ [IMAGES: rId37]
+Figure 3d: 7805 Voltage Regulator Sub circuit
+Now click on convert at bottom right of the panel and then it displays an information with “kicad to Ngspice conversion is completed successfully”. click on ok
+Simulation: Once the KiCad-Ngspice converter runs successfully, you can run simulation by clicking the simulation button in the toolbar.
+10.Waveforms: The Figure 4 represents output waveforms of 7805 Voltage Regulator.
+ [IMAGES: rId38]
+Figure 4a: Ngspice Plot of 7805 Voltage Regulator
+ [IMAGES: rId39]
+Figure 4b: Python Plot of 7805 Voltage Regulator
+4.1 Removing components required for simulation from the        schematic
+1. We will remove the components which were placed for simulation purpose only. Components that will be placed on the board need to be added in the schematic. Modify the circuit schematic as shown in    Fig. 5.
+2. The two pin female connector (Conn 01x02 Female) is placed for the taking the 5V output supply meanwhile a 2 pin Screw Terminal (Screw Terminal 01x02) is used to transmit the input signal on board. Do the annotation and test for ERC (as mentioned in experiment Schematic creation and simulation of RC circuit)
+Figure 5: Schematic after adding connectors and removing the probes and source. [IMAGES: rId40]
+4.2 Mapping of components using Cvpcb
+Once the schematic for PCB Design is created, one needs to map each component in the schematic to the appropriate footprint. The tool Cvpcb is used for this.
+Cvpcb can be launched by clicking the icon Run Cvpcb to associate footprints and components in Eeschema or by going under the Tools menu and selecting Assign Component Footprint option.
+Familiarizing with Cvpcb Window
+When one opens Cvpcb after annotating and running ERC on the schematic intended for PCB Design a window as shown in Fig. 6 will be obtained. The Toolbar for using Cvpcb will be available in the top-most left corner.
+The left pane has a list of all footprint libraries in the database.
+ [IMAGES: rId41]
+Figure 6: Cvpcb window
+ [IMAGES: rId42]
+Figure 7: Cvpcb Toolbar
+The middle pane displays the list of components present in the schematic and if any footprint is assigned/associated to them.
+The right pane has a list of available footprints for each component depending upon how of libraries.
+Cvpcb Toolbar
+Some of the important tools in the toolbar are shown in Fig. 7. They are explained below (Order of operation should ideally be from RIGHT to LEFT):
+Filter footprints list by library: We recommend the use of only this as a filtering method if you are completely new to eSim and/or PCB Design as it narrows down footprints based on libraries of the type of the component. When a filter is selected, it’s icon will be highlighted in light red color as seen in Fig. 7.
+Filter footprints list by pin count: This will filter the footprints based on number of pins the footprint has. This can be used to narrow down your search after sorting footprints by their library type.
+Filter footprints list by keyword – This filters the footprints in the database based on keywords.
+Automatic footprint association - Perform footprint association for each component automatically. Footprints will be selected from the list of footprints available.
+Delete all associations - Delete all the footprint associations made. This will erase all your association till now so be very careful in selecting this.
+Select next unlinked component: Using this you can go to the next component in the list of components for associating a footprint.
+Select previous unlinked component: Using this you can go to the previous component in the list of components for associating a footprint.
+View selected footprint - View the selected footprint in 2D. See below Section for viewing footprints in 2D and 3D.
+Selection of footprint library from the left-most pane
+Selecting a footprint from the right-most pane
+Click on View selected footprint
+Edit footprint library table - One should familiarize themselves with Cvpcb first and then only choose to use this. This impacts the footprints that you can choose, so be careful before making any severe changes.
+Save netlist and footprint files - Save the netlist and the footprints that are associated with it. One ought to save the association after having assigned proper footprints to all the components.
+4.3 Mapping of components in the circuit
+1. Click on C1 from the middle pane. Choose the footprint library Capacitors THT from the left pane and locate the footprint CP Radial D5.0mm P2.50mm. By double clicking on it, the said footprint will be assigned to C1 as shown in Fig. 10.
+ [IMAGES: rId43]
+Figure 10: Viewing footprint for C1
+2. Click on C2 from the middle pane. Choose the footprint library Capacitors THT from the left pane and locate the footprint C_DISC_D3.0mm_W2.0mm_P2.50mm By double clicking on it, the said footprint will be assigned to C2.
+3. Click on J1 from the middle pane. Choose the footprint library CONNECTOR_TERMINAL_BLOCKS from the left pane and locate the footprint TERMINAL_ALTECH_AK300.2_P5.0mm. By double clicking on it, the said footprint will be assigned to J1.
+4. Click on J2 from the middle pane. Choose the footprint library PIN_HEADERS from the left pane and locate the footprint STRAIGHT_1X02_PITCH_2.54mm. By double clicking on it, the said footprint will be assigned to J2.
+5. Click on DIODES (SAME FOR ALL SIMILAR DIODES) from the middle pane. Choose the footprint library DIODE THT from the left pane and locate the footprint D_T_I_P5.08mm_HORIZONTAL. By double clicking on it, the said footprint will be assigned to D1 repeat for all the same diodes.
+6. Click on R1 from the middle pane. Choose the footprint library RESISTORS THT from the left pane and locate the footprint R_AXIAL_DIN0207_1.63mm_D2.5mm_P10.16mm. By double clicking on it, the said footprint will be assigned to R1.
+7. Click on X1 from the middle pane. Choose the footprint library TO_SOT_PACKAGES THT from the left pane and locate the footprint CP TO_220_3_VERTICAL. By double clicking on it, the said footprint will be assigned to X1(LM_7805).
+8. The final Cvpcb Window after mapping all the components with foot prints is shown in Fig. 11.
+ [IMAGES: rId44]
+Figure 11: Footprint mapping completed for the circuit
+Result:
+ [IMAGES: rId45]
+Exp4:Setting parameters of PCB Design
+Aim:
+To set parameters  and simulation of 7805 voltage regulator in esim tool.
+Software used:
+A personal computer having a esim tool.
+Theory:
+The voltage regulator IC 7805 is actually a member of the 78xx series of voltage regulator ICs. It is a fixed linear voltage regulator. The xx present in 78xx represents the value of the fixed output voltage that the particular IC provides. For 7805 IC, it is +5V DC regulated power supply. This regulator IC also adds a provision for a heat sink. The input voltage to this voltage regulator can be up to 35V, and this IC can give a constant 5V for any value of input less than or equal to 35V which is the threshold limit. voltage regulator 7805 has 3 pins their functions below.
+PIN 1-INPUT: The function of this pin is to give the input voltage. It should be in the range of 7V to 35V. We apply an unregulated voltage to this pin for regulation. For 7.2V input, the PIN achieves its maximum efficiency.
+PIN 2-GROUND: We connect the ground to this pin. For output and input, this pin is equally neutral (0V).
+PIN 3-OUTPUT: This pin is used to take the regulated output voltage regulator 7805.
+4.Procedure:
+* Netlist generation for PCB
+1. After having saved your footprint association, switch back to the Eeschema window and press Ctrl+S.
+2. The netlist for PCB is different from that for simulation. To generate netlist for PCB, click on the Generate netlist tool from the top toolbar in Schematic editor.
+3. In the Netlist window, under the tab Pcbnew, Select the option Default format.
+This is shown in Fig. 12. Click on Generate option.
+ [IMAGES: rId46]
+Figure 12: Netlist generation for PCB
+4. Click on Save in the Save netlist file dialog box that opens up. Do not change the directory or the name of the netlist file. Note that the netlist for PCB has an extension .net. The netlist created for simulation has an extension .cir.
+* Creation of PCB layout
+The next step is to place the footprints and lay tracks between them to get the layout. This is done using the Layout Editor tool. eSim uses Pcbnew, the layout creation tool in KiCad, as its layout editor.
+* Launching Pcbnew
+1. To Launch the layout editor, Pcbnew, click on the Run Pcbnew to layout printed circuit board icon on the top right corner of the Schematic window.
+2. Similarly, you can also click on Tools, and select the Layout printed circuit board option.
+3. After doing either of the steps above, click yes on the Confirmation Box that will appear on the scren.
+Familiarizing the Layout Editor tool
+The layout editor with the various menu bar and toolbars is shown in  Fig. 13.
+ [IMAGES: rId47]
+Figure 13: Layout editor with menu bar, toolbars and layer options
+* Designing PCB layout for 7805Voltage Regulator circuit
+Click on Read Netlist tool from the top toolbar of Pcbnew. Click on Browse Netlist files on the Netlist window that opens up. Select the .net file that was modified after assigning footprints. Click on Open. Now Click on Read Current Netlist on the Netlist window. Figure 14 shows Importing netlist file to layout editor: 1. Browse netlist Files, 2. Choose the appropriate .net file, 3. Read Netlist file, 4. Close
+ [IMAGES: rId48]
+Figure 14(a) Reading current netlist [IMAGES: rId49]
+Figure 14(b) Browsing path for current netlist
+* Arranging the footprints
+1. After clicking on Read Netlist button and closing the Read Netlist window, the footprints that we assigned will appear on the Pcbnew screen in a cluttered fashion, stacked on top of each other as shown in Fig. 15.
+2. Let us separate these footprints and place them in proper orientation as per the requirement of the circuit. Let us start with Screw Terminal 01x02 footprint.
+ [IMAGES: rId50]
+Figure 15: Cluttered footprints
+3. Right Click on the text Screw Terminal 01x02 in the Pcbnew window, and select Footprint J1 on F.Cu. and select the Move option from the list as shown in Fig.16.
+ [IMAGES: rId51]
+Figure 16: Moving the footprint
+4. The footprint will be glued to the cursor and it can be placed in the location of one’s choice by moving the cursor at the desired location and clicking once to place it there.
+5. We have moved the Screw Terminal 01x02 footprint to the left side of the Pcbnew window.
+6. Once again right click on the text Screw Terminal 01x02 in the Pcbnew window, and select Footprint J1 on F.Cu. and select the Rotate + option from the list as shown in Fig. 17
+ [IMAGES: rId52]
+Figure 17: Rotating the footprint
+7.Using similar methods, we have moved and rotated all other footprints as shown in Fig. 18
+ [IMAGES: rId53]
+Figure 18: All footprints moved and rotated
+* Setting Design Rules
+Click on Design Rules on top of the Pcbnew window, select Design Rules option from the drop down menu there.
+Design Rules Editor window will open, Under the Net Classes Editor, locate the Track Width box, erase the default value from the window placed under the Track Width box and enter 1.25 as the track width.
+Click on Global Design Rules, under Minimum Allowed Values, locate Min track width, erase the default value and enter 1.25 in the data entry field on the right side of it as shown in Fig. 19. This will ensure that all tracks placed are of width 1.25mm and that when we perform Design Rules Check, the checks will be made such that all tracks are of the width 1.25mm will be checked.
+ [IMAGES: rId54]
+Figure 19: Design Rules Editor Window: Global Design Rules
+Click on Ok button and close the Design Editor Rules window.
+* Drawing the Board Outline
+Board outline defines the physical dimensions of your board. After the fabricator is done placing tracks and other processes, he/she will cut your design from the copper cladded sheet or the material used per your choice, as per your board outline dimensions. Say, if your board outline is of rectangular shape with dimensions 80mmx50mm, the fabricator will cut the copper sheet of the said dimension. It’s important to know that all the tracks (physical electrically conductive connections between two nodes or points on a PCB) must lie inside this board outline.
+We will also choose a board outline of rectangular shape. Select working layer as Edge.Cuts from the Layers menu on the far-right side of Pcbnew.
+Click on Place from the top-left tool bar of the Pcbnew window and select Line or Polygon. A pencil icon will appear to be tied to the cursor.
+Click once on the layout editor to start drawing the outline. Drag the cursor either horizontally or vertically. When it comes to the corner of the board, click once and drag the cursor in perpendicular direction. Do this till you reach the origin of the outline, and double click to finish drawing the rectangular outline. Completed outline is as shown in Fig. 20.
+ [IMAGES: rId55]
+Figure 20: Drawing a board outline
+Result:
+ [IMAGES: rId55]
+Exp5:Laying tracks of PCB
+Aim:
+To set Laying tracks of printed circuit board.
+Software used:
+A personal computer having a esim tool.
+Theory:
+The voltage regulator IC 7805 is actually a member of the 78xx series of voltage regulator ICs. It is a fixed linear voltage regulator. The xx present in 78xx represents the value of the fixed output voltage that the particular IC provides. For 7805 IC, it is +5V DC regulated power supply. This regulator IC also adds a provision for a heat sink. The input voltage to this voltage regulator can be up to 35V, and this IC can give a constant 5V for any value of input less than or equal to 35V which is the threshold limit. voltage regulator 7805 has 3 pins their functions below.
+PIN 1-INPUT: The function of this pin is to give the input voltage. It should be in the range of 7V to 35V. We apply an unregulated voltage to this pin for regulation. For 7.2V input, the PIN achieves its maximum efficiency.
+PIN 2-GROUND: We connect the ground to this pin. For output and input, this pin is equally neutral (0V).
+PIN 3-OUTPUT: This pin is used to take the regulated output voltage regulator 7805.
+4.Procedure:
+Select the working layer as B.Cu from the Layers menu on the far-right side of Pcbnew.
+Click on Place from the top-left tool bar of the Pcbnew window and select Track. A pencil icon will appear to be tied to the cursor.
+The procedure to place a track between Node 2 of Screw Terminal 01x02 to Node 1 of D3 diode, as shown in Fig. 21 is described in below steps.
+ [IMAGES: rId56]
+Figure 21: Track placed on B.Cu. between Screw Terminal 01x02 connector and D3 Diode
+Working layer is B.Cu., Place Track tool is selected earlier. Click the pencil icon tied to cursor on the Node 2 of Screw Terminal 01x02 and drag the cursor till Node 1 of D3 diode and double click on Node 2 of D3. By double clicking the track will end at Node 2 of D3. Please refer Fig. 21 for the mentioned track being placed.
+Similarly, all the tracks have been placed as shown in Fig. 22. Please note that tracks shown in green color are on B.Cu.
+ [IMAGES: rId57]
+Figure 22: PCB Layout after connecting all the components with tracks.
+6. To connect all the ground connections select the add filled zones tool on the right-side menu bar, click on empty space select b.cu layer and GND net under the list and click ok
+7. Now draw the ground border around the pcb border line. Note that the ground boarder must lay out side the pcb border.
+8. now right click inside the pcb border and pub select fill or refill all zones. Now the circuit is shown in below Fig. 23
+ [IMAGES: rId58]
+Fig 23 Pcb layout of 7805 voltage regulator
+9.To add name on the pcb select F.silks layer and now right select text from the right-side menu bar and click on pcb give a name “7805 Voltage Regulator” and click ok.
+10.For the dimensions of pcb select margin layer and select dimensions from right side tool bar and mark the dimensions by dragging the cursor along the length and width of the pcb as shown in Fig. 23
+* Performing Design Rules Check (DRC)
+After tracks are placed, it is important that the design created by used should not violate any design rules set earlier.
+Click on Perform Design Rules check button from the top menu bar of Pcbnew. DRC Control Window will pop-up as shown in Fig. 24
+Click on Start DRC, and observe if any messages/warnings appear in the error messages window at the bottom of the DRC Control window. If there are no errors in the design present, there will not be any errors in the message window as shown in Fig. 24
+ [IMAGES: rId59]
+Figure 24: DRC Control Window
+* Exporting the Design to Gerber format
+Click on Plot tool from the top toolbar, select the Plot Format as gerber from the drop-down menu of Plot Format.
+Select the directory in which the user wishes to save the gerber files.
+Select F.Cu, B.Cu, B.Silks, F.Mask, B.Mask, Margin and Edge.Cuts from the Layers on the left side of the Plot window as shown in Fig. 25
+After clicking on ’Plot’ button, acknowledgment messages can be seen in the ’Mes-sages’ window at the bottom of the Plot tool window as shown in Fig. 26
+ [IMAGES: rId60]
+Figure 25: Plot Window before generating gerber files
+ [IMAGES: rId61]
+* Viewing the Gerber files generated
+For Linux operating systems Open the terminal by Ctrl+Alt+T keys, and type gerbview and press enter. Gerbview tool of KiCad will open up.
+For windows OS users, search for gerbview application through Windows’ search application option.
+Click on File from top-left menu, and select Load Gerber File option.
+Go to the directory where you have stored the earlier created gerber files as shown in Fig. 27 and click on Open.
+The design created earlier will appear in the gerbview window as shown in Fig. 28.
+ [IMAGES: rId62]
+Figure 27: Loading gerber files in the gerbview
+ [IMAGES: rId63]
+Figure 28: Observing the design in Gerber format
+5.Result: [IMAGES: rId64]
+8. PCB DESIGN OF A AMPLIFIERAIM :
+To design a PCB layout for a common emitter amplifier in esim tool.SOFTWARE USED :A personal computer having a esim tool.THEORY :               The common emitter amplifier is a three basic single-stage bipolar junction transistor and is used as a voltage amplifier. The input of this amplifier is taken from the base terminal, the output is collected from the collector terminal and the emitter terminal is common for both the terminals.                   In this amplifier, we give an AC supply at the base and DC supply at the top of the circuit(i.e., Vcc), and the output is an AC signal.This amplifier amplifies voltage as well as current unlike common collector amplifier amplifies only current but not voltage. As the output current flows from emitter to collector whereas input current flows from input source to base terminal. We connect CRO in opposite direction to the flow of current, we get phase shift of 180 degrees between input and output.                  By selecting values of resistances, capacitances and transistor model(by means of parameter values), we can predict how much the given input signal can be amplified. PROCEDURE : 1. Create a new project named CEA.2. Add required components to the home screen to design a circuit.3. Connect all components according to the circuit.4. Assign values to components required.5. Connect ground terminal, screw terminals and conn components wherever     required.6. Save the circuit and annotate it.7. Check all the connections by clicking on “DRC check”. If any errors are shown then check the connection properly at the pin shown in the DRC check box.8. And now, click on “CvPcb” icon to map footprints of each and every component.9. Then save the footprints assigned to each components by clicking ‘ctrl+S’.10. Then generate a PCB netlist on the “NET” icon on the home screen.11. Now goto “Tools” on home screen and click on “Layout Printed Circuit Board”.12. A Layout appears with black background on the screen. Then click on “NET” button and browse for the netlist file you created previously and then click “Read Current Netlist” option to open the footprints of the components you selected in the mapping off components section.13. Then divide all components and draw the track lines between components by clicking on “B.Cu” on Layer in Visbles section.14. To change the track width, goto “Design Rules” on the homescreen and change the length of the track by clicking on “Track Width”.15. After completion of drawing all the tracks, check DRC once again to verify that all the connections are properly connected according to the schematic circuit you drawn.16. If any errors are shown, then recheck the tracks drawn.17. Now click on “Edge cuts” on the Visibles section and click on “Place” option on the tool bar, then click on “Draw a Line or Polygon” option to draw the border of the PCB layout you draw.18. And now again click on “B.Cu” on Visibles section and now draw the edge layer of the PCB by clicking on mouse(left)>GND>B.Cu>click on OK. And click right button on the mouse and select “Fill or Refill option to change the background of the PCB.19.Now click on “Plot button on the home screen and browse for the netlist you created before and then click on “Plot” button and then click “Create Drill File” and click on “OK” button.20. Now, your PCB Layout is ready.SCHEMATIC CIRCUIT :CaptionCaption  RESULT :  PCB Layout is designed for Common Emitter Amplifier.CaptionCaption [IMAGES: rId65, rId67]
+Caption
+Caption
+Caption
+Caption
+9.PCB LAYOUT OF ASTABLE MULTIVIBRATORAIM :  To create PCB Layout of an Astable Multivibrator.SOFTWARE USED : A personal computer having esim software.THEORY :                     Multivibrators are non-sinusoidal oscillators which are usually two-stage amplifiers with positive feedback. These circuits are made up of both active and passive components. Active components include elements such as BJTs (Bipolar Junction Transistors), FETs (Field Effect Transistors), Vacuum Tubes, Op-Amps and 555 timer ICs. Passive components include elements like resistors and capacitors. However while designing them, care must be taken so as to ensure that the two-stages of the circuit continuously alter their states between cutoff and saturation regions.
+Multivibrators can be of three types viz., astable multivibrators, monostable multivibrators and bistable multivibrators. Astable multivibrators are the multivibrators which have no stable state i.e. the multivibrators in which the output continuously oscillates between two permissible states. As a result, they produce square-wave at their output and are regarded to be free-running in-nature. Further, these multivibrators do not require any kind of external triggering, except the DC supply, due to which they fall under the category of relaxation oscillators.PROCEDURE : 1. Create a new project named CEA.2. Add required components to the home screen to design a circuit.3. Connect all components according to the circuit.4. Assign values to components required.5. Connect ground terminal, screw terminals and conn components wherever     required.6. Save the circuit and annotate it.7. Check all the connections by clicking on “DRC check”. If any errors are shown then check the connection properly at the pin shown in the DRC check box.8. And now, click on “CvPcb” icon to map footprints of each and every component.9. Then save the footprints assigned to each components by clicking ‘ctrl+S’.10. Then generate a PCB netlist on the “NET” icon on the home screen.11. Now goto “Tools” on home screen and click on “Layout Printed Circuit Board”.12. A Layout appears with black background on the screen. Then click on “NET” button and browse for the netlist file you created previously and then click “Read Current Netlist” option to open the footprints of the components you selected in the mapping off components section.13. Then divide all components and draw the track lines between components by clicking on “B.Cu” on Layer in Visbles section.14. To change the track width, goto “Design Rules” on the homescreen and change the length of the track by clicking on “Track Width”.15. After completion of drawing all the tracks, check DRC once again to verify that all the connections are properly connected according to the schematic circuit you drawn.16. If any errors are shown, then recheck the tracks drawn.17. Now click on “Edge cuts” on the Visibles section and click on “Place” option on the tool bar, then click on “Draw a Line or Polygon” option to draw the border of the PCB layout you draw.18. And now again click on “B.Cu” on Visibles section and now draw the edge layer of the PCB by clicking on mouse(left)>GND>B.Cu>click on OK. And click right button on the mouse and select “Fill or Refill option to change the background of the PCB.19.Now click on “Plot button on the home screen and browse for the netlist you created before and then click on “Plot” button and then click “Create Drill File” and click on “OK” button.20. Now, your PCB Layout is ready.
+SCHEMATIC CIRCUIT :CaptionCaption [IMAGES: rId69]
+Caption
+Caption
+RESULT : PCB Layout is designed for Astable MCaptionCaptionultivibrator. [IMAGES: rId71]
+Caption
+Caption
+10. PCB LAYOUT FOR VOLTAGE REGULATORAIM : To Create PCB Layout for 7805 Voltage Regulator.SOFTWARE USED : A Personal Computer having esim software.THEORY : The voltage regulator IC 7805 is actually a member of the 78xx series of voltage regulator ICs. It is a fixed linear voltage regulator. The xx present in 78xx represents the value of the fixed output voltage that the particular IC provides. For 7805 IC, it is +5V DC regulated power supply. This regulator IC also adds a provision for a heat sink. The input voltage to this voltage regulator can be up to 35V, and this IC can give a constant 5V for any value of input less than or equal to 35V which is the threshold limit. voltage regulator 7805 has 3 pins their functions below. PIN 1-INPUT: The function of this pin is to give the input voltage. It should be in the range of 7V to 35V. We apply an unregulated voltage to this pin for regulation. For 7.2V input, the PIN achieves its maximum efficiency.PIN 2-GROUND: We connect the ground to this pin. For output and input, this pin is equally neutral (0V). PIN 3-OUTPUT: This pin is used to take the regulated output voltage regulator 7805.PROCEDURE : 1. Create a new project named CEA.2. Add required components to the home screen to design a circuit.3. Connect all components according to the circuit.4. Assign values to components required.5. Connect ground terminal, screw terminals and conn components wherever     required.6. Save the circuit and annotate it.7. Check all the connections by clicking on “DRC check”. If any errors are shown then check the connection properly at the pin shown in the DRC check box.8. And now, click on “CvPcb” icon to map footprints of each and every component.9. Then save the footprints assigned to each components by clicking ‘ctrl+S’.10. Then generate a PCB netlist on the “NET” icon on the home screen.11. Now goto “Tools” on home screen and click on “Layout Printed Circuit Board”.12. A Layout appears with black background on the screen. Then click on “NET” button and browse for the netlist file you created previously and then click “Read Current Netlist” option to open the footprints of the components you selected in the mapping off components section.13. Then divide all components and draw the track lines between components by clicking on “B.Cu” on Layer in Visbles section.14. To change the track width, goto “Design Rules” on the homescreen and change the length of the track by clicking on “Track Width”.15. After completion of drawing all the tracks, check DRC once again to verify that all the connections are properly connected according to the schematic circuit you drawn.16. If any errors are shown, then recheck the tracks drawn.17. Now click on “Edge cuts” on the Visibles section and click on “Place” option on the tool bar, then click on “Draw a Line or Polygon” option to draw the border of the PCB layout you draw.18. And now again click on “B.Cu” on Visibles section and now draCaptionCaptionw the edge layer of the PCB by clicking on mouse(left)>GND>B.Cu>click on OK. And click right button on the mouse and select “Fill or Refill option to change the background of the PCB.19.Now click on “Plot button on the home screen and browse for the netlist you created before and then click on “Plot” button and then click “Create Drill File” and click on “OK” button.20. Now, your PCB Layout is ready.SCHEMATIC CIRCUIT :CaptionCaption [IMAGES: rId73, rId75]
+Caption
+Caption
+Caption
+Caption
+RESULT : PCB Layout is designed for 7805 Voltage Regulator.
+11. PCB LAYOUT FOR GALVANIC ISOLATIONAIM : To Create a PCB Layout for Galvanic Isolation Circuit.SOFTWARE USED : A Personal Computer having esim software.THEORY :                       Galvanic isolation is a design technique that separates electrical circuits to eliminate stray currents. Signals can pass between galvanically isolated circuits, but stray currents, such as differences in ground potential or currents induced by AC power, are blocked.                          Galvanic isolation is a principle of isolating functional sections of electrical systems to prevent current flow; no direct conduction path is permitted. ... Galvanic isolation is used where two or more electric circuits must communicate, but their grounds may be at different potentials.                           A Galvanic Isolator works by blocking the small electrical currents that can flow along your boat's electric hook up cable, sometimes known the shore line.                           Galvanic isolation is required for electronic equipment or power device so that it could handle distortions without any problem. In this way, eventual earth fault can be monitored and corrected before it comes to a malfunction to the system.PROCEDURE :1. Create a new project named CEA.2. Add required components to the home screen to design a circuit.3. Connect all components according to the circuit.4. Assign values to components required.5. Connect ground terminal, screw terminals and conn components wherever     required.6. Save the circuit and annotate it.7. Check all the connections by clicking on “DRC check”. If any errors are shown then check the connection properly at the pin shown in the DRC check box.8. And now, click on “CvPcb” icon to map footprints of each and every component.9. Then save the footprints assigned to each components by clicking ‘ctrl+S’.10. Then generate a PCB netlist on the “NET” icon on the home screen.11. Now goto “Tools” on home screen and click on “Layout Printed Circuit Board”.12. A Layout appears with black background on the screen. Then click on “NET” button and browse for the netlist file you created previously and then click “Read Current Netlist” option to open the footprints of the components you selected in the mapping off components section.13. Then divide all components and draw the track lines between components by clicking on “B.Cu” on Layer in Visbles section.14. To change the track width, goto “Design Rules” on the homescreen and change the length of the track by clicking on “Track Width”.15. After completion of drawing all the tracks, check DRC once again to verify that all the connections are properly connected according to the schematic circuit you drawn.16. If any errors are shown, then recheck the tracks drawn.17. Now click on “Edge cuts” on the Visibles section and click on “Place” option on the tool bar, then click on “Draw a Line or Polygon” option to draw the border of the PCB layout you draw.18. And now again click on “B.Cu” on Visibles section and now draw the edge layer of the PCB by clicking on mouse(left)>GND>B.Cu>click on OK. And click right button on the mouse and select “Fill or Refill option to change the background of the PCB.19.Now click on “Plot button on the home screen and browse for the netlist you created before and then click on “Plot” button and then click “Create Drill File” and click on “OK” button.20. Now, your PCB Layout is ready.SCHEMATIC CIRCUIT :
+CaptionCaption [IMAGES: rId77]
+Caption
+Caption
+CaptionCaptionRESULT : PCB Layout is designed for Galvanic Isolation Circuit. [IMAGES: rId79]
+Caption
+Caption
+Printing on PCB
+AIM:
+To print the layout on the PCB
+SOFTWARE USED:
+eSim.
+THEORY:
+Printing on a PCB aims on printing the figure/layout obtained on the film onto a copper foil.
+This step in PCB manufacturing prepares to make actual PCB. The basic form of PCB comprises a laminate board whose core material is epoxy resin and glass fibre that are also called substrate material. Laminate serves as an ideal body for receiving the copper that structures the PCB. Substrate material provides a sturdy and dust-resistant starting point for the PCB. Copper is pre-bonded on both sides. The process involves whittling away the copper to reveal the design from the films.
+In PCB construction, cleanliness does matter. The copper-sided laminate is cleaned and passed into a decontaminated environment. During this stage, it's vital that no dust particles settle on the laminate. An errant speck of dirt might otherwise cause a circuit to be short or remain open.
+Next, the clean panel receives a layer of photo-sensitive film called photo resist. The photo resist comprises a layer of photo reactive chemicals that harden after exposure to ultra violet light. This ensures an exact match from the photo films to the photo resist. The films fit onto pins that hold them in place over the laminate panel.
+The film and board line up and receive a blast of UV light. The light passes through the clear parts of the film, hardening the photo resist on the copper underneath. The black ink from the plotter prevents the light from reaching the areas not meant to harden, and they are slated for removal.
+After the board becomes prepared, it is washed with an alkaline solution that removes any photo resist left unhardened. A final pressure wash removes anything else left on the surface. The board is then dried.
+The product emerges with resist properly covering the copper areas meant to remain in the final form. A technician examines the boards to ensure that no errors occur during this stage. All the resist present at this point denotes the copper that will emerge in the finished PCB.
+This step only applies to boards with more than two layers. Simple two-layer boards skip ahead to drilling. Multiple-layer boards require more steps.
+PROCEDURE
+1. Open coppercam software and click on files in the menu bar. Click open a new circuit and select the top copper Gerber file of 7805voltage_regulator.
+2. Check whether the contour path is correct or not. If it is correct, click yes otherwise adjust the contour path manually and click yes.
+3. Go to file and select drill option and check whether the drill positions are overlapped for top view and bottom view. Click yes to save the drill positions.
+4. Now open an additional project and select the edge cut Gerber file and check if the contour path is in appropriate manner. Click yes, if the path is correct.
+5. Now go to machine in the menu bar and select mill to choose the required size of the drill.
+6. Calculate contour by selecting the contour on the menu bar. An orange colour appears which shows that the number of drills is
+calculated. This generates an engraving layer to the pcb.
+7. Select rendering on the tool bar to get back to the original pcb design.
+8. Now, select the drill list available in the tool bar and click on ok.
+9. Go to mill  and check section 1 and choose engraving layer 1 and then click ok. A gerb file appears in which you need type the code "G00 X00 Y00" in between G and M codes. Now save the file in the folder you have created for storing 7805voltage_regulator files.
+10. Repeat step 10 by choosing drilling and cutting out and finally save the files.
+11. Now go to autolevel software and select Mach-3. Browse for the engraving layer1 gerber file and click ok. As you save the file, ".tap" extension gets added to the engraving layer1 gerb file.
+RESULT:
+Printing on PCB is done.
+ [IMAGES: rId81]
+Etching on PCB
+AIM:
+To perform etching on a PCB.
+SOFTWARE USED:
+eSim
+THEORY:
+. Types of PCB Etching Process
+Typically, the PCB etching process can be divided into two types: chemical etch and laser etch.
+Chemical Etch
+Chemical etching is usually done with ammonium per sulphate or ferric chloride
+For PTH (Plate-through Hole), additional steps of electroless deposition are done after the holes are drilled, then copper is electroplated to build up the thickness, the boards are screened, and plated with tin/lead. The tin/lead becomes the resist leaving the bare copper to be etched away.
+Laser Etch
+A new process creating new standards and the demise of the chemical process is plasma etch. In addition to no etch-back, this process also eliminates imaging, or film error using a direct imaging process, which transfers the layer image directly to the material.
+With the photo resist removed and the hardened resist covering the copper we wish to keep, the board proceeds to the next stage: unwanted copper removal. Just as the alkaline solution removed the resist, a more powerful chemical preparation eats away the excess copper. The copper solvent solution bath removes all of the exposed copper. Meanwhile, the desired copper remains fully protected beneath the hardened layer of photo resist.
+Not all copper boards are created equal. Some heavier boards require larger amounts of copper solvent and varying lengths of exposure. As a side note, heavier copper boards require additional attention for track spacing. Most standard PCBs rely on similar specification.
+PROCEDURE
+1. Open coppercam software and click on files in the menu bar. Click open a new circuit and select the top copper Gerber file of 7805voltage_regulator.
+2. Check whether the contour path is correct or not. If it is correct, click yes otherwise adjust the contour path manually and click yes.
+3. Go to file and select drill option and check whether the drill positions are overlapped for top view and bottom view. Click yes to save the drill positions.
+4. Now open an additional project and select the edgecut Gerber file and check if the contour path is in appropriate manner. Click yes, if the path is correct.
+5. Now go to machine in the menu bar and select mill to choose the required size of the drill.
+6. Calculate contour by selecting the contour on the menu bar. An orange colour appears which shows that the number of drills is
+calculated. This generates an engraving layer to the pcb.
+7. Select rendering on the tool bar to get back to the original pcb design.
+8. Now, select the drill list available in the tool bar and click on ok.
+9. Go to mill and check section 1 and choose engraving layer 1 and then click ok. A gerb file appears in which you need type the code "G00 X00 Y00" in between G and M codes. Now save the file in the folder you have created for storing 7805voltage_regulator files.
+10. Repeat step 10 by choosing drilling and cutting out and finally save the files.
+11. Now go to autolevel software and select Mach-3. Browse for the engraving layer1 Gerber file and click ok. As you save the file, “. tap" extension gets added to the engraving layer1 gerb file.
+RESULT: Etching is done on the PCB
+. [IMAGES: rId85]
+SOLDERING OF A PCB
+AIM
+To perform soldering on a pcb.
+MATERIALS REQUIRED
+Soldering Iron
+Solder flux
+Soldering paste
+PCB
+THEORY
+PCB soldering is another term for the process of soldering electrical circuit boards. While there are many different ways you can complete the soldering process, the most basic explanation of the soldering process is that it’s a way of joining two small pieces together on the surface of the PCB, which stands for Printed Circuit Board. In other words, soldering is a way of connecting two or more different electrical components on your circuit board.
+To complete the simplest soldering job, a soldering iron, some solder and the materials that you’re soldering together are required. A soldering iron looks a bit like a pen and is a tool that gets extremely hot, melting the solder and using it to join your two pieces together.
+There are different types of solder, generally a metal alloy of lead or tin combined with brass or silver, designed to have a low melting point is used. As the soldering iron melts this metal, it is then used a bit like glue to stick to pieces together. As the solder metal cools, it will re-harden into one large shape that connects the two parts.
+There are two different types of soldering:
+Hard Soldering
+Soft Soldering
+SOFT SOLDERING
+Soft soldering is a process used for attaching small components onto the larger PCB. These small components will usually have a low-liquefying temperature that will begin to break down under the high temperatures of the heat source. Rather than simply melting the component, however, an additional step must be used to attach the component to the board. In this case, this extra step is a filler metal, which is typically a tin-lead alloy.
+HARD SOLDERING
+Hard soldering is a process that uses a solid solder to join two different metal elements together by spreading throughout the holes of the components that become unlocked as they’re exposed to high temperatures. As a process, hard soldering is made up of two smaller sub-processes known as silver soldering and brazing.
+PROCEDURE
+Preparing the Iron
+Warm up the iron thoroughly and let it rest until it reaches its full heat. Once it has completely heated, coat the tip thoroughly with solder, making sure to cover the entire tip.
+Once the entire tip is coated, wipe it off with a wet sponge to get rid of any excess flux residue.
+Preparing the surface
+To ensure that the PCB board is clean and ready for soldering, use an industrial cleaning pad to wipe the surface clear of any dust and debris. An acetone cleaner may also be used to give it an additional wipe down.
+Placing the components
+Carefully mount the given components onto the board starting with the smaller ones.
+Apply some heat to the joint.
+Adding Solder to the joint
+Once the joint is heated, begin by touching the tip of a strand of solder to the solder pad and lead. If heated this space correctly, the solder should flow freely and the flux should begin to liquefy and bubble. Keep adding solder around this joint until it’s entirely coated, forming a small mound. When this point is reached, stop adding solder and remove the iron from the area, setting it aside.
+As the joint cools, make sure it stays absolutely still.
+Finishing up
+Once the joint has finished cooling, conduct a small inspection of it. If the solder joint looks good, move on to trimming the lead. This is done by using side cutters to cut at the very top of the joint. From here, move on to the next component to be soldered in place. Once finished with all the soldering make sure to clean up any extra flux from the board, which leaves you with a clean and finished product.
+RESULT Soldering of the PCB is done. [IMAGES: rId87]
+Testing of an electronic circuit on PCB-1
+AIM
+To test the designed PCB of Astable Multivibrator.
+APPARATUS
+Battery, Connecting wires, Designed PCB of Astable Multivibrator.
+PROCEDURE
+1.Connect the positive and negative terminals of the battery to the respective terminals on the PCB.
+2.Verify the working of the circuit.
+ [IMAGES: rId88, rId89]
+Testing of an electronic circuit on PCB-2
+AIM
+To test the designed PCB of Schmitt Trigger
+APPARATUS
+Battery, connecting wires, Designed PCB of Schmitt trigger.
+PROCEDURE
+1.Connect the positive and negative terminals of the battery to the respective terminals on the PCB.
+2.Verify the working of the circuit.
+RESULT:The PCB of Schmitt trigger is designed and tested.
+ [IMAGES: rId90]

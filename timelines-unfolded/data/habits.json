@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1780311900101,
+    "userId": "u_1780311971289",
+    "name": "Read technical docs",
+    "color": "#00DBE9",
+    "streak": 2,
+    "time": "08:00 AM"
+  },
+  {
+    "id": 1780311900102,
+    "userId": "u_1780311971289",
+    "name": "Drink 3L Water",
+    "color": "#33FF00",
+    "streak": 1,
+    "time": null
+  },
+  {
+    "id": 1780311900103,
+    "userId": "u_1780311971289",
+    "name": "Leetcode problem",
+    "color": "#FFCC00",
+    "streak": 1,
+    "time": "09:00 PM"
+  }
+]

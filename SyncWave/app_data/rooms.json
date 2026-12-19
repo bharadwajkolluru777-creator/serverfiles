@@ -1,0 +1,700 @@
+[
+  {
+    "event": "Room Created",
+    "roomCode": "706848",
+    "hostName": "Glitch Beam",
+    "timestamp": "2026-05-22T15:51:40.335Z",
+    "songs": [
+      {
+        "originalName": "Interstellar- S.T.A.Y 1 hour Loop (Studying Music) _OST(MP3_160K).mp3",
+        "savedAs": "Host_2026-05-22T15-52-32-752Z_Interstellar-_S.T.A.Y_1_hour_Loop__Studying_Music___OST_MP3_160K_.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-22T15:52:33.102Z"
+      }
+    ]
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "312338",
+    "hostName": "Neon Pod",
+    "timestamp": "2026-05-22T16:06:45.679Z",
+    "songs": [
+      {
+        "originalName": "Interstellar- S.T.A.Y 1 hour Loop (Studying Music) _OST(MP3_160K).mp3",
+        "savedAs": "Host_2026-05-22T16-09-06-153Z_Interstellar-_S.T.A.Y_1_hour_Loop__Studying_Music___OST_MP3_160K_.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-22T16:09:06.479Z"
+      },
+      {
+        "originalName": "Interstellar- S.T.A.Y 1 hour Loop (Studying Music) _OST(MP3_160K).mp3",
+        "savedAs": "Host_2026-05-23T01-23-17-484Z_Interstellar-_S.T.A.Y_1_hour_Loop__Studying_Music___OST_MP3_160K_.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-23T01:23:18.006Z"
+      }
+    ]
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "966848",
+    "hostName": "Echo Pulse",
+    "timestamp": "2026-05-23T01:30:05.726Z",
+    "songs": [
+      {
+        "originalName": "Interstellar- S.T.A.Y 1 hour Loop (Studying Music) _OST(MP3_160K).mp3",
+        "savedAs": "Host_2026-05-23T01-30-53-247Z_Interstellar-_S.T.A.Y_1_hour_Loop__Studying_Music___OST_MP3_160K_.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-23T01:30:53.619Z"
+      }
+    ]
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "971602",
+    "hostName": "Astro Deck",
+    "timestamp": "2026-05-23T01:33:23.328Z",
+    "songs": [
+      {
+        "originalName": "Interstellar- S.T.A.Y 1 hour Loop (Studying Music) _OST(MP3_160K).mp3",
+        "savedAs": "Host_2026-05-23T01-33-50-584Z_Interstellar-_S.T.A.Y_1_hour_Loop__Studying_Music___OST_MP3_160K_.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-23T01:33:50.872Z"
+      }
+    ]
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "119123",
+    "hostName": "Lunar Core",
+    "timestamp": "2026-05-23T01:37:23.840Z",
+    "songs": [
+      {
+        "originalName": "Interstellar- S.T.A.Y 1 hour Loop (Studying Music) _OST(MP3_160K).mp3",
+        "savedAs": "Host_2026-05-23T01-37-38-184Z_Interstellar-_S.T.A.Y_1_hour_Loop__Studying_Music___OST_MP3_160K_.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-23T01:37:38.514Z"
+      }
+    ]
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "859551",
+    "hostName": "Aero Deck",
+    "timestamp": "2026-05-23T01:43:42.672Z",
+    "songs": [
+      {
+        "originalName": "demons.mp3",
+        "savedAs": "Host_2026-05-23T01-43-57-362Z_demons.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-23T01:43:57.395Z"
+      }
+    ]
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "250958",
+    "hostName": "Cyber Deck",
+    "timestamp": "2026-05-23T02:29:56.616Z",
+    "songs": [
+      {
+        "originalName": "demons.mp3",
+        "savedAs": "Host_2026-05-23T02-30-12-994Z_demons.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-23T02:30:13.017Z"
+      }
+    ]
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "897338",
+    "hostName": "Aero Device",
+    "timestamp": "2026-05-23T02:42:32.183Z",
+    "songs": [
+      {
+        "originalName": "demons.mp3",
+        "savedAs": "Host_2026-05-23T02-43-04-107Z_demons.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-23T02:43:04.132Z"
+      }
+    ]
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "853728",
+    "hostName": "Sonic Pulse",
+    "timestamp": "2026-05-23T03:29:16.067Z",
+    "songs": [
+      {
+        "originalName": "demons.mp3",
+        "savedAs": "Host_2026-05-23T03-33-47-397Z_demons.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-23T03:33:47.428Z"
+      }
+    ]
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "508263",
+    "hostName": "Cyber Station",
+    "timestamp": "2026-05-23T03:41:41.367Z",
+    "songs": [
+      {
+        "originalName": "demons.mp3",
+        "savedAs": "Host_2026-05-23T03-42-06-333Z_demons.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-23T03:42:06.360Z"
+      },
+      {
+        "originalName": "Interstellar- S.T.A.Y 1 hour Loop (Studying Music) _OST(MP3_160K).mp3",
+        "savedAs": "Host_2026-05-23T04-55-36-853Z_Interstellar-_S.T.A.Y_1_hour_Loop__Studying_Music___OST_MP3_160K_.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-23T04:55:37.671Z"
+      }
+    ]
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "511725",
+    "hostName": "Lunar Node",
+    "timestamp": "2026-05-23T04:58:05.723Z",
+    "songs": [
+      {
+        "originalName": "demons.mp3",
+        "savedAs": "Host_2026-05-23T04-58-34-893Z_demons.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-23T04:58:34.955Z"
+      }
+    ]
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "780716",
+    "hostName": "Sonic Station",
+    "timestamp": "2026-05-23T05:21:13.120Z"
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "415235",
+    "hostName": "Solar Node",
+    "timestamp": "2026-05-23T05:23:43.882Z"
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "435821",
+    "hostName": "Astro Node",
+    "timestamp": "2026-05-23T07:23:41.361Z",
+    "songs": [
+      {
+        "originalName": "demons.mp3",
+        "savedAs": "Host_2026-05-23T07-24-01-899Z_demons.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-23T07:24:01.946Z"
+      }
+    ]
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "552084",
+    "hostName": "Cyber Core",
+    "timestamp": "2026-05-23T08:04:33.864Z"
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "404853",
+    "hostName": "Cyber Beam",
+    "timestamp": "2026-05-23T08:09:10.826Z"
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "301645",
+    "hostName": "Neon Beam",
+    "timestamp": "2026-05-23T08:32:42.889Z"
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "444534",
+    "hostName": "Lunar Core",
+    "timestamp": "2026-05-23T09:24:25.794Z",
+    "songs": [
+      {
+        "originalName": "demons.mp3",
+        "savedAs": "Host_2026-05-23T09-35-26-370Z_demons.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-23T09:35:26.536Z"
+      }
+    ]
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "992339",
+    "hostName": "Quantum Beam",
+    "timestamp": "2026-05-24T04:42:05.065Z",
+    "songs": [
+      {
+        "originalName": "demons.mp3",
+        "savedAs": "Host_2026-05-24T04-42-51-105Z_demons.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-24T04:42:51.133Z"
+      }
+    ]
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "130332",
+    "hostName": "Cyber Station",
+    "timestamp": "2026-05-24T05:04:26.065Z"
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "647667",
+    "hostName": "Lunar Pulse",
+    "timestamp": "2026-05-24T05:28:40.351Z",
+    "songs": [
+      {
+        "originalName": "demons.mp3",
+        "savedAs": "Host_2026-05-24T05-29-04-138Z_demons.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-24T05:29:08.325Z"
+      },
+      {
+        "originalName": "Download mp3 - Unknown Artist.mp3",
+        "savedAs": "web_2026-05-24T05-31-25-657Z_Download_mp3_-_Unknown_Artist.mp3",
+        "uploader": "Lunar Pulse",
+        "timestamp": "2026-05-24T05:31:26.471Z"
+      }
+    ]
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "573961",
+    "hostName": "Neon Beam",
+    "timestamp": "2026-05-24T07:06:14.864Z",
+    "songs": [
+      {
+        "originalName": "demons.mp3",
+        "savedAs": "Host_2026-05-24T07-15-03-740Z_demons.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-24T07:15:03.770Z"
+      }
+    ]
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "762549",
+    "hostName": "Sonic Beam",
+    "timestamp": "2026-05-24T07:22:00.109Z",
+    "songs": [
+      {
+        "originalName": "demons.mp3",
+        "savedAs": "Host_2026-05-24T07-23-47-613Z_demons.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-24T07:24:01.350Z"
+      }
+    ]
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "296124",
+    "hostName": "Echo Beam",
+    "timestamp": "2026-05-25T01:07:49.851Z",
+    "songs": [
+      {
+        "originalName": "demons.mp3",
+        "savedAs": "Host_2026-05-25T01-08-21-684Z_demons.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-25T01:08:21.712Z"
+      }
+    ]
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "870737",
+    "hostName": "Glitch Node",
+    "timestamp": "2026-05-25T01:36:27.934Z",
+    "songs": [
+      {
+        "originalName": "demons.mp3",
+        "savedAs": "Host_2026-05-25T01-36-49-133Z_demons.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-25T01:36:49.146Z"
+      }
+    ],
+    "closed": true
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "131866",
+    "hostName": "Sonic Wave",
+    "timestamp": "2026-05-25T01:40:34.079Z",
+    "songs": [
+      {
+        "originalName": "demons.mp3",
+        "savedAs": "Host_2026-05-25T01-40-50-226Z_demons.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-25T01:40:50.261Z"
+      },
+      {
+        "originalName": "Dheema - NaaSongs.mp3",
+        "savedAs": "Host_2026-05-25T01-48-55-988Z_Dheema_-_NaaSongs.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-25T01:48:56.058Z"
+      },
+      {
+        "originalName": "23 Theme (From _AA23_) - NaaSongs.mp3",
+        "savedAs": "Host_2026-05-25T01-48-59-548Z_23_Theme__From__AA23___-_NaaSongs.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-25T01:48:59.556Z"
+      }
+    ]
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "903156",
+    "hostName": "Cyber Pulse",
+    "timestamp": "2026-05-25T01:55:34.884Z",
+    "songs": [
+      {
+        "originalName": "23 Theme (From _AA23_) - NaaSongs.mp3",
+        "savedAs": "Host_2026-05-25T01-55-45-551Z_23_Theme__From__AA23___-_NaaSongs.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-25T01:55:45.561Z"
+      }
+    ]
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "361322",
+    "hostName": "Sonic Core",
+    "timestamp": "2026-05-25T05:33:38.063Z",
+    "songs": [
+      {
+        "originalName": "23 Theme (From _AA23_) - NaaSongs.mp3",
+        "savedAs": "Host_2026-05-25T05-51-05-097Z_23_Theme__From__AA23___-_NaaSongs.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-25T05:51:05.119Z"
+      }
+    ]
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "666710",
+    "hostName": "Sonic Node",
+    "timestamp": "2026-05-25T08:21:23.449Z",
+    "closed": true
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "387891",
+    "hostName": "Echo Synth",
+    "timestamp": "2026-05-25T08:23:19.366Z"
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "461014",
+    "hostName": "Glitch Wave",
+    "timestamp": "2026-05-25T08:37:27.143Z",
+    "songs": [
+      {
+        "originalName": "Dheema(KoshalWorld.Com).mp3",
+        "savedAs": "Host_2026-05-25T08-38-41-492Z_Dheema_KoshalWorld.Com_.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-25T08:39:10.804Z"
+      }
+    ]
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "702288",
+    "hostName": "Astro Synth",
+    "timestamp": "2026-05-25T08:46:42.608Z",
+    "songs": [
+      {
+        "originalName": "Dheema(KoshalWorld.Com).mp3",
+        "savedAs": "Host_2026-05-25T08-47-08-157Z_Dheema_KoshalWorld.Com_.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-25T08:48:12.679Z"
+      }
+    ]
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "183094",
+    "hostName": "Quantum Deck",
+    "timestamp": "2026-05-25T08:56:50.983Z",
+    "songs": [
+      {
+        "originalName": "Dheema(KoshalWorld.Com).mp3",
+        "savedAs": "Host_2026-05-25T08-59-38-332Z_Dheema_KoshalWorld.Com_.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-25T08:59:49.785Z"
+      }
+    ]
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "470301",
+    "hostName": "Cyber Station",
+    "timestamp": "2026-05-25T09:11:20.069Z"
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "172020",
+    "hostName": "Quantum Pod",
+    "timestamp": "2026-05-25T15:32:29.776Z"
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "183586",
+    "hostName": "Echo Device",
+    "timestamp": "2026-05-25T15:44:14.412Z"
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "940819",
+    "hostName": "Aero Beam",
+    "timestamp": "2026-05-26T01:14:08.372Z"
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "885737",
+    "hostName": "Sonic Beam",
+    "timestamp": "2026-05-26T05:32:24.714Z",
+    "closed": true
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "120821",
+    "hostName": "Quantum Station",
+    "timestamp": "2026-05-26T05:42:57.791Z"
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "515471",
+    "hostName": "Astro Deck",
+    "timestamp": "2026-05-26T05:50:56.849Z"
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "705696",
+    "hostName": "Astro Synth",
+    "timestamp": "2026-05-26T08:10:53.742Z",
+    "songs": [
+      {
+        "originalName": "Dheema(KoshalWorld.Com).mp3",
+        "savedAs": "Host_2026-05-26T08-17-15-462Z_Dheema_KoshalWorld.Com_.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-26T08:17:15.531Z"
+      },
+      {
+        "originalName": "23 Theme (From _AA23_) - NaaSongs.mp3",
+        "savedAs": "Host_2026-05-26T08-17-21-824Z_23_Theme__From__AA23___-_NaaSongs.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-26T08:17:21.873Z"
+      },
+      {
+        "originalName": "Download mp3 - Unknown Artist.mp3",
+        "savedAs": "web_2026-05-26T08-21-19-020Z_Download_mp3_-_Unknown_Artist.mp3",
+        "uploader": "Lunar Node",
+        "timestamp": "2026-05-26T08:21:20.685Z"
+      }
+    ]
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "948326",
+    "hostName": "Neon Pod",
+    "timestamp": "2026-05-26T08:11:31.551Z",
+    "closed": true
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "734793",
+    "hostName": "Lunar Deck",
+    "timestamp": "2026-05-28T15:14:58.163Z",
+    "closed": true
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "124294",
+    "hostName": "Quantum Synth",
+    "timestamp": "2026-05-28T15:20:15.515Z"
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "471719",
+    "hostName": "Glitch Pod",
+    "timestamp": "2026-05-28T15:23:06.957Z",
+    "closed": true
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "639188",
+    "hostName": "Neon Node",
+    "timestamp": "2026-05-28T15:27:31.382Z",
+    "closed": true
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "598090",
+    "hostName": "Neon Node",
+    "timestamp": "2026-05-28T15:29:25.345Z",
+    "closed": true
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "806490",
+    "hostName": "Lunar Wave",
+    "timestamp": "2026-05-28T15:33:25.479Z",
+    "closed": true
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "794943",
+    "hostName": "Aero Station",
+    "timestamp": "2026-05-28T15:37:37.813Z"
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "924206",
+    "hostName": "Cyber Wave",
+    "timestamp": "2026-05-28T15:38:28.728Z"
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "925487",
+    "hostName": "Quantum Pulse",
+    "timestamp": "2026-05-28T15:44:11.570Z",
+    "closed": true
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "356157",
+    "hostName": "Quantum Deck",
+    "timestamp": "2026-05-28T15:51:36.330Z",
+    "songs": [
+      {
+        "originalName": "Dheema(KoshalWorld.Com).mp3",
+        "savedAs": "Host_2026-05-28T15-52-02-378Z_Dheema_KoshalWorld.Com_.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-28T15:53:00.379Z"
+      }
+    ]
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "177385",
+    "hostName": "Quantum Wave",
+    "timestamp": "2026-05-28T15:53:44.764Z",
+    "songs": [
+      {
+        "originalName": "23 Theme (From _AA23_) - NaaSongs.mp3",
+        "savedAs": "Host_2026-05-28T15-57-33-041Z_23_Theme__From__AA23___-_NaaSongs.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-28T15:57:33.065Z"
+      }
+    ],
+    "closed": true
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "687838",
+    "hostName": "Aero Pod",
+    "timestamp": "2026-05-28T16:06:36.381Z",
+    "songs": [
+      {
+        "originalName": "demons.mp3",
+        "savedAs": "Host_2026-05-28T16-07-03-147Z_demons.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-28T16:07:03.179Z"
+      }
+    ],
+    "closed": true
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "242546",
+    "hostName": "Echo Device",
+    "timestamp": "2026-05-28T16:17:51.634Z",
+    "closed": true
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "391592",
+    "hostName": "Glitch Wave",
+    "timestamp": "2026-05-28T16:19:03.404Z",
+    "songs": [
+      {
+        "originalName": "Dheema(KoshalWorld.Com).mp3",
+        "savedAs": "Host_2026-05-28T16-19-19-137Z_Dheema_KoshalWorld.Com_.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-28T16:19:19.173Z"
+      }
+    ],
+    "closed": true
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "521863",
+    "hostName": "Lunar Device",
+    "timestamp": "2026-05-28T16:21:02.208Z",
+    "songs": [
+      {
+        "originalName": "Dheema(KoshalWorld.Com).mp3",
+        "savedAs": "Host_2026-05-28T16-21-15-227Z_Dheema_KoshalWorld.Com_.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-28T16:21:15.299Z"
+      }
+    ],
+    "closed": true
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "898353",
+    "hostName": "Neon Core",
+    "timestamp": "2026-05-28T16:25:56.443Z",
+    "songs": [
+      {
+        "originalName": "Dheema(KoshalWorld.Com).mp3",
+        "savedAs": "Host_2026-05-28T16-26-14-214Z_Dheema_KoshalWorld.Com_.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-28T16:26:14.241Z"
+      }
+    ],
+    "closed": true
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "307374",
+    "hostName": "Cyber Wave",
+    "timestamp": "2026-05-28T17:18:09.551Z",
+    "closed": true
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "228988",
+    "hostName": "Solar Station",
+    "timestamp": "2026-05-28T17:20:01.627Z",
+    "songs": [
+      {
+        "originalName": "demons.mp3",
+        "savedAs": "Host_2026-05-28T17-20-17-021Z_demons.mp3",
+        "uploader": "Host",
+        "timestamp": "2026-05-28T17:20:17.049Z"
+      }
+    ],
+    "closed": true
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "473435",
+    "hostName": "Quantum Pulse",
+    "timestamp": "2026-05-28T17:46:02.549Z",
+    "closed": true
+  },
+  {
+    "event": "Room Created",
+    "roomCode": "807604",
+    "hostName": "Sonic Synth",
+    "timestamp": "2026-05-28T18:04:47.887Z",
+    "closed": true
+  }
+]

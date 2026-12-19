@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Cloud Vault</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Feather Icons for UI -->
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+
+<div id="particles-js"></div>
+<svg width="0" height="0" style="position:absolute; width:0; height:0;">
+    <defs>
+        <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#58a6ff" />
+            <stop offset="100%" stop-color="#3fb950" />
+        </linearGradient>
+        <linearGradient id="logo-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="rgba(88, 166, 255, 0.4)" />
+            <stop offset="100%" stop-color="rgba(63, 185, 80, 0.4)" />
+        </linearGradient>
+    </defs>
+</svg>
+
+<div class="dashboard-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar glass-panel">
+        <div class="sidebar-header brand-logo">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                class="vault-logo-svg">
+                <!-- Cloud outline with gradient stroke -->
+                <!-- Outer Cloud -->
+                <path
+                    d="M17.5 19C19.9853 19 22 16.9853 22 14.5C22 12.1504 20.1872 10.2241 17.8824 10.0275C17.3888 6.62141 14.4754 4 11 4C7.13401 4 4 7.13401 4 11C4 11.1448 4.00438 11.2885 4.01295 11.431C2.26909 12.0006 1 13.6262 1 15.5C1 17.9853 3.01472 20 5.5 20H17.5"
+                    stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+                <!-- Inner Shield / Lock Body -->
+                <path d="M8 12.5V11C8 9.34315 9.34315 8 11 8C12.6569 8 14 9.34315 14 11V12.5" stroke="url(#logo-grad)"
+                    stroke-width="2" stroke-linecap="round" />
+                <rect x="7" y="12.5" w="8" h="6" width="8" height="6" rx="1.5" fill="url(#logo-grad)" />
+                <!-- Keyhole Cutout -->
+                <circle cx="11" cy="14.5" r="1" fill="#0d1117" />
+                <path d="M10.5 14.5L10 16.5H12L11.5 14.5" fill="#0d1117" />
+            </svg>
+            <h2>Cloud Vault</h2>
+        </div>
+
+        <input type="file" id="file-upload-input" style="display: none;" onchange="handleFileUpload(event)">
+
+        <div id="sidebar-upload-progress" class="sidebar-upload-progress hidden">
+            <div class="sup-header">
+                <span id="sup-filename" class="sup-filename">file.ext</span>
+                <span id="sup-percent" class="sup-percent">0%</span>
+            </div>
+            <div class="sup-bar-container">
+                <div id="sup-bar" class="sup-bar"></div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" onclick="switchTab('home', this)">
+                <i data-feather="home"></i> Home
+            </a>
+            <a href="#" class="nav-item" onclick="switchTab('files', this)">
+                <i data-feather="folder"></i> Your Files
+            </a>
+            <a href="#" class="nav-item" onclick="switchTab('starred', this)">
+                <i data-feather="star"></i> Starred
+            </a>
+            <a href="#" class="nav-item" onclick="switchTab('trash', this)">
+                <i data-feather="trash-2"></i> Trash Bin
+            </a>
+            <a href="#" class="nav-item" onclick="switchTab('settings', this)">
+                <i data-feather="settings"></i> Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="logout-btn" onclick="logout()">
+                <i data-feather="log-out"></i> Lock Vault
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content glass-panel">
+
+        <!-- Home Tab -->
+        <section id="tab-home" class="content-tab active-tab">
+            <header class="content-header file-manager-header mobile-home-header">
+                <div class="mobile-brand-logo hidden-desktop">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        class="vault-logo-svg">
+                        <path
+                            d="M17.5 19C19.9853 19 22 16.9853 22 14.5C22 12.1504 20.1872 10.2241 17.8824 10.0275C17.3888 6.62141 14.4754 4 11 4C7.13401 4 4 7.13401 4 11C4 11.1448 4.00438 11.2885 4.01295 11.431C2.26909 12.0006 1 13.6262 1 15.5C1 17.9853 3.01472 20 5.5 20H17.5"
+                            stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M8 12.5V11C8 9.34315 9.34315 8 11 8C12.6569 8 14 9.34315 14 11V12.5"
+                            stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" />
+                        <rect x="7" y="12.5" width="8" height="6" rx="1.5" fill="url(#logo-grad)" />
+                        <circle cx="11" cy="14.5" r="1" fill="#0d1117" />
+                        <path d="M10.5 14.5L10 16.5H12L11.5 14.5" fill="#0d1117" />
+                    </svg>
+                    <h2 style="font-size: 1.25rem; color: #fff; font-weight: 600; margin-left: 10px;">Cloud Vault
+                    </h2>
+                </div>
+
+
+                <h1 class="desktop-only">Home</h1>
+                <div class="file-manager-controls home-search-controls">
+                    <div class="search-box"
+                        style="position: relative; display: flex; align-items: center; width: 100%;">
+                        <i data-feather="search" style="position: absolute; left: 1rem;"></i>
+                        <input type="text" id="home-search" placeholder="Search files, folders..."
+                            oninput="filterFilesHome()"
+                            style="padding-left: 2.5rem; padding-right: 2.5rem; width: 100%;">
+                        <button id="home-search-close"
+                            style="display: none; position: absolute; right: 0.5rem; background: none; border: none; cursor: pointer; color: var(--text-muted); padding: 5px;"
+                            onclick="clearHomeSearch()">
+                            <i data-feather="x" style="width: 18px; height: 18px;"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="home-actions" style="margin-bottom: 2rem;">
+                <button class="upload-btn primary-btn"
+                    style="width: 100%; display: flex; justify-content: center; align-items: center; gap: 0.5rem; padding: 1rem; border-radius: 8px; font-weight: 600;"
+                    onclick="triggerUpload()">
+                    <i data-feather="file-plus"></i> Upload New File
+                </button>
+            </div>
+
+            <div class="home-categories">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h2 style="font-size: 1.15rem; font-weight: 600; color: var(--text-main);">Categories</h2>
+                    <span style="color: var(--primary); font-size: 0.85rem; cursor: pointer; font-weight: 500;">View
+                        All</span>
+                </div>
+                <div class="category-buttons">
+                    <button class="category-btn cat-docs" onclick="filterByCategory('documents')">
+                        <i data-feather="file-text"></i> <span>Docs</span>
+                    </button>
+                    <button class="category-btn cat-pics" onclick="filterByCategory('pictures')">
+                        <i data-feather="image"></i> <span>Pictures</span>
+                    </button>
+                    <button class="category-btn cat-vids" onclick="filterByCategory('videos')">
+                        <i data-feather="video"></i> <span>Videos</span>
+                    </button>
+                    <button class="category-btn cat-auds" onclick="filterByCategory('audios')" class="desktop-only-cat">
+                        <i data-feather="music"></i> <span>Audios</span>
+                    </button>
+                    <button class="category-btn cat-other" onclick="filterByCategory('others')"
+                        class="desktop-only-cat">
+                        <i data-feather="file"></i> <span>Other</span>
+                </div>
+            </div>
+
+            <div class="file-grid" id="category-files-grid" style="margin-top: 1.5rem; display: none;"></div>
+
+            <div class="home-recents" style="margin-bottom: 2rem; margin-top: 2rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h2 style="font-size: 1.15rem; font-weight: 600; color: var(--text-main);">Recently Opened</h2>
+                    <select id="home-sort-select" class="sort-select" onchange="sortFilesHome()"
+                        style="padding: 4px 8px; font-size: 0.85rem; border: 1px solid rgba(255,255,255,0.1); background: rgba(13,17,23,0.8); color: var(--text-muted); border-radius: 6px; cursor: pointer; outline: none;">
+                        <option value="date-desc" selected>Newest First</option>
+                        <option value="date-asc">Oldest First</option>
+                        <option value="name-asc">Name (A-Z)</option>
+                        <option value="name-desc">Name (Z-A)</option>
+                        <option value="size-desc">Size (Largest)</option>
+                        <option value="size-asc">Size (Smallest)</option>
+                    </select>
+                </div>
+                <div class="file-grid" id="recent-files-grid">
+                    <p class="empty-state">No recent files.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Your Files Tab -->
+        <section id="tab-files" class="content-tab">
+            <header class="content-header file-manager-header mobile-back-header">
+                <div style="display: flex; align-items: center; gap: 10px; width: 100%;">
+                    <i data-feather="arrow-left" class="mobile-back-icon hidden-desktop"
+                        onclick="switchTab('home', document.querySelector('.nav-item'))"></i>
+                    <h1 class="desktop-only">Your Files</h1>
+                    <h2 class="hidden-desktop mobile-page-title">Your Files</h2>
+                </div>
+                <span id="folder-path-display" class="desktop-only"
+                    style="font-size: 1.1rem; color: var(--text-muted); font-weight: 500;"></span>
+
+                <div class="file-manager-controls files-controls">
+                    <div class="search-box">
+                        <i data-feather="search"></i>
+                        <input type="text" id="file-search" placeholder="Search files..." oninput="filterFiles()">
+                    </div>
+
+                    <div class="control-group mobile-full-width-buttons" style="display: flex; gap: 8px;">
+                        <button id="btn-back-folder" class="btn btn-secondary hidden" onclick="goBackFolder()"
+                            title="Back to Root">
+                            <i data-feather="arrow-left"></i> Back
+                        </button>
+                        <button id="btn-new-folder" class="btn btn-primary files-action-btn" onclick="createNewFolder()"
+                            title="New Folder">
+                            <i data-feather="folder-plus"></i> New Folder
+                        </button>
+                        <button class="btn btn-secondary files-action-btn hidden-desktop" onclick="triggerUpload()">
+                            <i data-feather="upload"></i> Upload
+                        </button>
+                    </div>
+
+                    <div class="control-group">
+                        <select id="file-sort" class="sort-select" onchange="sortFiles()">
+                            <option value="date-desc">Newest First</option>
+                            <option value="date-asc">Oldest First</option>
+                            <option value="name-asc">Name (A-Z)</option>
+                            <option value="name-desc">Name (Z-A)</option>
+                            <option value="size-desc">Size (Largest)</option>
+                            <option value="size-asc">Size (Smallest)</option>
+                        </select>
+
+                        <div class="view-toggles">
+                            <button class="icon-btn view-btn active" id="btn-grid-view" onclick="setViewMode('grid')"
+                                title="Grid View">
+                                <i data-feather="grid"></i>
+                            </button>
+                            <button class="icon-btn view-btn" id="btn-list-view" onclick="setViewMode('list')"
+                                title="List View">
+                                <i data-feather="list"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <div class="file-grid" id="file-grid">
+                <!-- Files will be injected here via JS -->
+                <p class="empty-state">No files uploaded yet.</p>
+            </div>
+        </section>
+
+        <!-- Starred Tab -->
+        <section id="tab-starred" class="content-tab">
+            <header class="content-header mobile-back-header">
+                <div style="display: flex; align-items: center; gap: 10px; width: 100%;">
+                    <i data-feather="arrow-left" class="mobile-back-icon hidden-desktop"
+                        onclick="switchTab('home', document.querySelector('.nav-item'))"></i>
+                    <h1 class="desktop-only">Starred Files</h1>
+                    <h2 class="hidden-desktop mobile-page-title">Starred</h2>
+                </div>
+            </header>
+            <div class="search-box-mobile-wrapper hidden-desktop" style="margin-bottom: 20px;">
+                <div class="search-box" style="position: relative; display: flex; align-items: center; width: 100%;">
+                    <i data-feather="search" style="position: absolute; left: 1rem;"></i>
+                    <input type="text" placeholder="Search starred files" style="padding-left: 2.5rem; width: 100%;"
+                        disabled>
+                </div>
+            </div>
+            <div class="starred-tabs hidden-desktop">
+                <span class="active">All</span>
+                <span>Folders</span>
+                <span>Files</span>
+            </div>
+            <div class="file-grid">
+                <p class="empty-state">You haven't starred any files.</p>
+            </div>
+        </section>
+
+        <!-- Settings Tab -->
+        <section id="tab-settings" class="content-tab">
+            <header class="content-header mobile-back-header">
+                <div style="display: flex; align-items: center; gap: 10px; width: 100%;">
+                    <i data-feather="arrow-left" class="mobile-back-icon hidden-desktop"
+                        onclick="switchTab('home', document.querySelector('.nav-item'))"></i>
+                    <h1 class="desktop-only">Settings</h1>
+                    <h2 class="hidden-desktop mobile-page-title" style="margin: 0 auto; padding-right: 24px;">
+                        Settings</h2>
+                </div>
+            </header>
+            <div class="settings-content" id="settings-content-area">
+                <!-- Profile Card -->
+                <div class="settings-card profile-settings-card">
+                    <div class="settings-card-header mobile-col-center">
+                        <div class="settings-avatar" id="settings-avatar">
+                            <img src="https://i.pravatar.cc/150?img=11" alt="avatar" id="real-avatar-img"
+                                style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: none;">
+                            <div class="edit-badge hidden-desktop"><i data-feather="edit-2"
+                                    style="width: 12px; height: 12px; color: white;"></i></div>
+                        </div>
+                        <div class="settings-card-info" style="text-align: center;">
+                            <h2 id="settings-name">Loading...</h2>
+                            <p id="settings-username" style="color: var(--text-muted); font-size: 0.9rem;">@username
+                            </p>
+                            <p id="settings-member-since" class="desktop-only"
+                                style="color: var(--text-muted); font-size: 0.8rem;"></p>
+                            <button class="btn btn-secondary hidden-desktop"
+                                style="margin-top: 10px; border-radius: 20px; font-size: 0.85rem; padding: 6px 16px;">Manage
+                                Account</button>
+                        </div>
+                    </div>
+
+                    <div class="settings-info-grid">
+                        <div class="settings-info-item">
+                            <label>Email</label>
+                            <span id="settings-email">-</span>
+                        </div>
+                        <div class="settings-info-item">
+                            <label>Date of Birth</label>
+                            <span id="settings-dob">-</span>
+                        </div>
+                        <div class="settings-info-item">
+                            <label>Security Question</label>
+                            <span id="settings-security-q">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Storage Card -->
+                <div class="settings-card storage-settings-card">
+                    <div class="settings-section-title"
+                        style="display: flex; justify-content: space-between; align-items: center;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <i data-feather="cloud" style="width:18px; height:18px; color: var(--primary);"></i>
+                            <span>Cloud Storage</span>
+                        </div>
+                    </div>
+                    <div class="storage-card-body">
+                        <div class="storage-stats-row">
+                            <span class="storage-used-label" id="storage-used-display"
+                                style="font-size: 0.9rem; font-weight: 500; color: var(--text-main); -webkit-text-fill-color: var(--text-main); background: none;">65
+                                GB <span style="color: var(--text-muted); font-weight: 400;">of 100 GB
+                                    used</span></span>
+                            <span class="storage-pct-value desktop-only" id="storage-pct-display">65%</span>
+                            <span class="storage-pct-value hidden-desktop" style="color: var(--text-muted);">65%</span>
+                        </div>
+                        <div class="storage-bar-track">
+                            <div class="storage-bar-fill" id="storage-bar" style="width: 65%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Links Mobile -->
+                <div class="settings-section-title hidden-desktop"
+                    style="margin-top: 10px; font-size: 0.8rem; color: var(--text-muted); letter-spacing: 1px;">
+                    SECURITY</div>
+
+                <!-- Change Password Card -->
+                <div class="settings-card security-card">
+                    <h3 class="settings-section-title desktop-only">
+                        <i data-feather="lock" style="width:18px; height:18px;"></i> Change Password
+                    </h3>
+                    <div class="security-list-item hidden-desktop" onclick="toggleMobileSettings('cp-settings-form')"
+                        style="cursor: pointer;">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <div class="sec-icon-bg"><i data-feather="lock"></i></div>
+                            <span>Change Password</span>
+                        </div>
+                        <i data-feather="chevron-right" style="color: var(--text-muted);"></i>
+                    </div>
+                    <div class="settings-form mobile-hidden-form" id="cp-settings-form">
+                        <!-- Step 1: Verify Identity -->
+                        <div class="settings-form-group" id="cp-step1">
+                            <label>Step 1 — Verify Your Identity</label>
+                            <div class="settings-auth-tabs">
+                                <button class="settings-auth-tab active"
+                                    onclick="setSettingsAuth('cp', 'password', this)">Password</button>
+                                <button class="settings-auth-tab"
+                                    onclick="setSettingsAuth('cp', 'pin', this)">PIN</button>
+                                <button class="settings-auth-tab"
+                                    onclick="setSettingsAuth('cp', 'pattern', this)">Pattern</button>
+                            </div>
+                            <div id="cp-auth-container">
+                                <input type="password" id="cp-current" placeholder="Enter current password"
+                                    class="settings-auth-input">
+                            </div>
+                            <input type="hidden" id="cp-current-value">
+                            <div id="cp-verify-msg" class="settings-msg" style="margin-top:6px;"></div>
+                            <button class="btn btn-secondary" style="margin-top:8px;" onclick="verifyIdentity('cp')">
+                                <i data-feather="shield" style="width:14px;height:14px;"></i> Verify Identity
+                            </button>
+                        </div>
+
+                        <!-- Step 2: New Credential (hidden until verified) -->
+                        <div id="cp-new-fields" style="display:none; margin-top:12px;">
+                            <div class="settings-form-group" style="margin-top:0;">
+                                <label style="color:#3fb950;">&#10003; Identity Verified &mdash; Set New
+                                    Credential</label>
+                            </div>
+                            <div class="settings-form-group">
+                                <label>Choose New Credential Type</label>
+                                <div class="settings-auth-tabs">
+                                    <button class="settings-auth-tab active"
+                                        onclick="setSettingsAuth('cp-new', 'password', this)">Password</button>
+                                    <button class="settings-auth-tab"
+                                        onclick="setSettingsAuth('cp-new', 'pin', this)">PIN</button>
+                                    <button class="settings-auth-tab"
+                                        onclick="setSettingsAuth('cp-new', 'pattern', this)">Pattern</button>
+                                </div>
+                                <div id="cp-new-auth-container">
+                                    <input type="password" id="cp-new-main" placeholder="Enter new password"
+                                        class="settings-auth-input">
+                                </div>
+                                <input type="hidden" id="cp-new-value">
+                            </div>
+                            <!-- Confirm field only relevant for text password -->
+                            <div class="settings-form-group" id="cp-confirm-group">
+                                <label>Confirm New Password</label>
+                                <input type="password" id="cp-confirm" placeholder="Confirm new password">
+                            </div>
+                            <div id="cp-message" class="settings-msg"></div>
+                            <button class="btn btn-primary" onclick="changePassword()">
+                                <i data-feather="check" style="width:16px; height:16px;"></i> Update Credential
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Change Security Question / PIN / Pattern -->
+                <div class="settings-card security-card" style="margin-top: -10px;">
+                    <h3 class="settings-section-title desktop-only">
+                        <i data-feather="shield" style="width:18px; height:18px;"></i> Change Security Question
+                    </h3>
+                    <div class="security-list-item hidden-desktop" onclick="toggleMobileSettings('sq-settings-form')"
+                        style="cursor: pointer;">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <div class="sec-icon-bg" style="background: rgba(255, 255, 255, 0.05);"><i
+                                    data-feather="grid" style="color: var(--text-muted);"></i></div>
+                            <span>PIN / Pattern lock</span>
+                        </div>
+                        <i data-feather="chevron-right" style="color: var(--text-muted);"></i>
+                    </div>
+                    <div class="settings-form desktop-only mobile-hidden-form" id="sq-settings-form">
+                        <!-- Step 1: Verify Identity -->
+                        <div class="settings-form-group" id="sq-step1">
+                            <label>Step 1 — Verify Your Identity</label>
+                            <div class="settings-auth-tabs">
+                                <button class="settings-auth-tab active"
+                                    onclick="setSettingsAuth('sq', 'password', this)">Password</button>
+                                <button class="settings-auth-tab"
+                                    onclick="setSettingsAuth('sq', 'pin', this)">PIN</button>
+                                <button class="settings-auth-tab"
+                                    onclick="setSettingsAuth('sq', 'pattern', this)">Pattern</button>
+                            </div>
+                            <div id="sq-auth-container">
+                                <input type="password" id="sq-password" placeholder="Enter current password"
+                                    class="settings-auth-input">
+                            </div>
+                            <input type="hidden" id="sq-current-value">
+                            <div id="sq-verify-msg" class="settings-msg" style="margin-top:6px;"></div>
+                            <button class="btn btn-secondary" style="margin-top:8px;" onclick="verifyIdentity('sq')">
+                                <i data-feather="shield" style="width:14px;height:14px;"></i> Verify Identity
+                            </button>
+                        </div>
+
+                        <!-- Step 2: New Question (hidden until verified) -->
+                        <div id="sq-new-fields" style="display:none; margin-top:12px;">
+                            <div class="settings-form-group" style="margin-top:0;">
+                                <label style="color:#3fb950;">✓ Identity Verified — Step 2</label>
+                            </div>
+                            <div class="settings-form-group">
+                                <label>New Security Question</label>
+                                <select id="sq-question">
+                                    <option value="pet">What was the name of your first pet?</option>
+                                    <option value="school">What school did you first attend?</option>
+                                    <option value="mother">What is your mother's maiden name?</option>
+                                    <option value="city">What city were you born in?</option>
+                                    <option value="car">What was the make of your first car?</option>
+                                </select>
+                            </div>
+                            <div class="settings-form-group">
+                                <label>New Security Answer</label>
+                                <input type="text" id="sq-answer" placeholder="Enter your new answer">
+                            </div>
+                            <div id="sq-message" class="settings-msg"></div>
+                            <button class="btn btn-primary" onclick="changeSecurityQuestion()">
+                                <i data-feather="check" style="width:16px; height:16px;"></i> Update Security
+                                Question
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trash Bin Tab -->
+        <section id="tab-trash" class="content-tab">
+            <header class="content-header">
+                <h1>Trash Bin</h1>
+            </header>
+            <div class="file-grid" id="trash-grid">
+                <p class="empty-state">Trash is empty.</p>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- Hidden template for a file card -->
+<template id="tpl-file-card">
+    <div class="file-card">
+        <div class="file-icon"></div>
+
+        <div class="file-name-col">
+            <h3 class="file-name"></h3>
+        </div>
+
+        <div class="file-date-col">
+            <span class="file-date"></span>
+        </div>
+
+        <div class="file-size-col">
+            <span class="file-size"></span>
+        </div>
+
+        <div class="file-location-col">
+            <i data-feather="hard-drive"></i>
+            <span>My Vault</span>
+        </div>
+
+        <div class="file-actions-col">
+            <button class="three-dots-btn" onclick="toggleDropdown(this, event)">
+                <i data-feather="more-vertical"></i>
+            </button>
+            <div class="dropdown-menu">
+                <button class="dropdown-item preview-btn"><i data-feather="eye"></i> Preview</button>
+                <button class="dropdown-item star-btn"><i data-feather="star"></i> Starred</button>
+                <button class="dropdown-item download-btn"><i data-feather="download"></i> Download</button>
+                <button class="dropdown-item rename-btn"><i data-feather="edit-2"></i> Rename</button>
+                <button class="dropdown-item move-btn"><i data-feather="move"></i> Move to</button>
+                <div class="dropdown-divider" style="margin: 4px 0; border-top: 1px solid var(--border-color);">
+                </div>
+                <button class="dropdown-item delete-btn danger"><i data-feather="trash-2"></i> Move to bin</button>
+            </div>
+        </div>
+    </div>
+</template>
+
+<!-- Hidden template for a folder card -->
+<template id="tpl-folder-card">
+    <div class="file-card folder-card" style="cursor: pointer;">
+        <div class="file-icon" style="background: rgba(88, 166, 255, 0.1);">
+            <i data-feather="folder" style="stroke: #58a6ff;"></i>
+        </div>
+        <div class="file-name-col">
+            <h3 class="file-name"></h3>
+        </div>
+        <div class="file-date-col">
+            <span class="file-date">Folder</span>
+        </div>
+        <div class="file-size-col">
+            <span class="file-size">-</span>
+        </div>
+        <div class="file-location-col">
+            <i data-feather="hard-drive"></i>
+            <span class="folder-location-text">My Vault</span>
+        </div>
+        <div class="file-actions-col">
+            <button class="three-dots-btn" onclick="toggleDropdown(this, event)">
+                <i data-feather="more-vertical"></i>
+            </button>
+            <div class="dropdown-menu">
+                <!-- Folders can be renamed or deleted later, keeping it simple for now -->
+                <button class="dropdown-item delete-btn danger"><i data-feather="trash-2"></i> Move to bin</button>
+            </div>
+        </div>
+    </div>
+</template>
+
+<!-- Hidden template for a trash card -->
+<template id="tpl-trash-card">
+    <div class="file-card">
+        <div class="file-icon"></div>
+
+        <div class="file-name-col">
+            <h3 class="file-name"></h3>
+        </div>
+
+        <div class="file-date-col">
+            <span class="file-date"></span>
+        </div>
+
+        <div class="file-size-col">
+            <span class="file-size"></span>
+        </div>
+
+        <div class="file-location-col" style="display: flex; align-items: center; gap: 8px;">
+            <i data-feather="trash-2"></i>
+            <span>Trash</span>
+            <button class="restore-btn-inline" title="Restore File" style="margin-left: auto;">
+                <i data-feather="refresh-ccw"></i> Restore
+            </button>
+        </div>
+
+        <div class="file-actions-col">
+            <button class="three-dots-btn" onclick="toggleDropdown(this, event)">
+                <i data-feather="more-vertical"></i>
+            </button>
+            <div class="dropdown-menu">
+                <button class="dropdown-item perm-delete-btn danger"><i data-feather="trash"></i> Delete
+                    Forever</button>
+            </div>
+        </div>
+    </div>
+</template>
+
+
+
+<!-- Upload Progress Modal -->
+<div class="upload-overlay" id="upload-progress-modal">
+    <div class="upload-modal glass-panel">
+        <h3>Uploading File</h3>
+        <p id="upload-filename">filename.ext</p>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="upload-progress-bar"></div>
+        </div>
+        <p id="upload-status-text">0%</p>
+    </div>
+</div>
+
+<!-- Create Folder Modal -->
+<div class="upload-overlay" id="create-folder-modal">
+    <div class="upload-modal glass-panel">
+        <h3>Create New Folder</h3>
+        <div style="margin: 20px 0;">
+            <input type="text" id="new-folder-input" placeholder="Folder Name"
+                style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border-color); background: rgba(0,0,0,0.1); color: var(--text-main); font-size: 1rem;"
+                autocomplete="off" onkeypress="handleFolderKeyPress(event)">
+        </div>
+        <div class="modal-actions">
+            <button class="btn btn-secondary" onclick="closeCreateFolderModal()">Cancel</button>
+            <button class="btn btn-primary" onclick="confirmCreateFolder()">Create</button>
+        </div>
+    </div>
+</div>
+
+<!-- Custom Delete Confirmation Modal -->
+<div class="upload-overlay" id="delete-confirm-modal">
+    <div class="upload-modal glass-panel">
+        <h3>Move to Bin?</h3>
+        <p style="color: var(--text-muted); margin-bottom: 25px;">Are you sure you want to move this file to the
+            trash bin? It will be automatically deleted after 60 days.</p>
+        <div class="modal-actions">
+            <button class="btn btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+            <button class="btn btn-danger" onclick="confirmDeleteFile()">Move to bin</button>
+        </div>
+    </div>
+</div>
+
+<!-- Move To Modal -->
+<div class="upload-overlay" id="move-to-modal">
+    <div class="upload-modal glass-panel" style="width: 350px;">
+        <h3>Move to Folder</h3>
+        <p id="move-modal-filename" style="color: var(--text-muted); margin-bottom: 15px;"></p>
+        <div id="move-folder-list" style="margin-bottom: 20px; max-height: 200px; overflow-y: auto; text-align: left;">
+            <!-- Folders injected here -->
+        </div>
+        <div class="modal-actions">
+            <button class="btn btn-secondary" onclick="closeMoveModal()">Cancel</button>
+            <button class="btn btn-primary" onclick="confirmMoveFile()">Move</button>
+        </div>
+    </div>
+</div>
+
+<!-- Floating Audio Player -->
+<div id="floating-audio-player" class="floating-audio-player">
+    <audio id="fap-audio-element" style="display: none;"></audio>
+
+    <div class="fap-header">
+        <div class="fap-icon">
+            <i data-feather="music"></i>
+        </div>
+        <div class="fap-info">
+            <h4 id="fap-title" class="fap-title">Song Title</h4>
+            <p id="fap-time" class="fap-time">0:00 / 0:00</p>
+        </div>
+        <button class="fap-close" onclick="closeAudioPlayer()" title="Close Player">
+            <i data-feather="x" style="width: 18px; height: 18px;"></i>
+        </button>
+    </div>
+
+    <div class="fap-progress-container" id="fap-progress-container">
+        <div id="fap-progress" class="fap-progress"></div>
+    </div>
+
+    <div class="fap-controls">
+        <!-- -5s button -->
+        <button class="fap-btn" onclick="skipAudio(-5)" title="-5 Seconds">
+            <i data-feather="rewind" style="width: 18px; height: 18px;"></i>
+        </button>
+
+        <!-- Play/Pause -->
+        <button id="fap-play-pause" class="fap-btn play-pause" onclick="toggleAudioPlay()" title="Play/Pause">
+            <i data-feather="play" id="fap-play-icon"
+                style="width: 20px; height: 20px; text-align: center; margin-left: 2px;"></i>
+            <i data-feather="pause" id="fap-pause-icon" style="width: 20px; height: 20px; display: none;"></i>
+        </button>
+
+        <!-- +5s button -->
+        <button class="fap-btn" onclick="skipAudio(5)" title="+5 Seconds">
+            <i data-feather="fast-forward" style="width: 18px; height: 18px;"></i>
+        </button>
+    </div>
+
+    <div class="fap-volume">
+        <i data-feather="volume-2" style="width: 16px; height: 16px; color: var(--text-muted);"></i>
+        <input type="range" id="fap-volume-slider" min="0" max="1" step="0.05" value="1">
+    </div>
+</div>
+
+<script src="dashboard.js?v=2"></script>
+<script>
+    // Initialize feather icons
+    feather.replace();
+</script>
+
+<!-- Success Animation Overlay -->
+<div class="locker-overlay" id="lockerOverlay">
+    <div class="locker-door">
+        <div class="locker-wheel">
+            <div class="wheel-spoke"></div>
+            <div class="wheel-spoke"></div>
+            <div class="wheel-spoke"></div>
+            <div class="wheel-spoke"></div>
+            <div class="wheel-center"></div>
+        </div>
+        <div class="locker-bolt top"></div>
+        <div class="locker-bolt bottom"></div>
+        <div class="locker-bolt left"></div>
+        <div class="locker-bolt right"></div>
+    </div>
+</div>
+</body>
+
+</html>

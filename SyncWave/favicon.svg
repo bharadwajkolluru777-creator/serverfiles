@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <!-- Premium Dark Background Gradient -->
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c1c1e"/>
+      <stop offset="100%" stop-color="#050505"/>
+    </linearGradient>
+    
+    <!-- Neon Wave Gradient (Pink to Cyan) -->
+    <linearGradient id="wave1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff2a5f"/>
+      <stop offset="50%" stop-color="#a200ff"/>
+      <stop offset="100%" stop-color="#00f2fe"/>
+    </linearGradient>
+    
+    <!-- Accent Wave Gradient (Green to Blue) -->
+    <linearGradient id="wave2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1ed760"/>
+      <stop offset="100%" stop-color="#00aaff"/>
+    </linearGradient>
+
+    <!-- Deep Glow Filter -->
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComponentTransfer in="blur" result="glow1">
+        <feFuncA type="linear" slope="1.5" />
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="glow1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Base App Icon Shape -->
+  <rect width="120" height="120" rx="28" fill="url(#bg)" stroke="#222" stroke-width="2"/>
+
+  <!-- Glowing Visualizer Waves -->
+  <g filter="url(#glow)">
+    <!-- Top High Frequency Wave -->
+    <path d="M 20 60 Q 40 20, 60 60 T 100 60" fill="none" stroke="url(#wave1)" stroke-width="8" stroke-linecap="round"/>
+    
+    <!-- Bottom Deep Bass Wave -->
+    <path d="M 20 60 Q 40 100, 60 60 T 100 60" fill="none" stroke="url(#wave2)" stroke-width="6" stroke-linecap="round" opacity="0.9"/>
+    
+    <!-- Central Sync Node -->
+    <circle cx="60" cy="60" r="10" fill="#ffffff" />
+    <circle cx="60" cy="60" r="5" fill="#181818" />
+  </g>
+</svg>

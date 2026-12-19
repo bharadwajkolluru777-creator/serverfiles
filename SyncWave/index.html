@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SyncWave // Precision Audio Multi-Device Synchronizer</title>
+    <meta name="description"
+        content="Sync music playback across multiple browsers and devices in microsecond phase alignment with dynamic Web Audio 3D spatial surround sound simulation.">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+        <div class="logo-area">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="var(--accent)">
+                <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+            </svg>
+            <strong>Sync Wave</strong>
+            <span style="display: flex; align-items: center; gap: 4px;">
+                <div id="sys-status-dot"
+                    style="width: 8px; height: 8px; border-radius: 50%; background: var(--accent);"></div>
+                <span id="sys-status-text">Ready</span>
+            </span>
+        </div>
+        <div class="metrics-area">
+            <span>Offset: <span id="diag-offset">0</span>ms</span>
+            <span>RTT: <span id="diag-rtt">0</span>ms</span>
+            <span>Drift: <span id="diag-drift">0</span>ms</span>
+        </div>
+        <div class="right-area">
+            <!-- Alert / Extra Icons could go here -->
+            <div id="alert-box" style="color: var(--accent); display: none;">Alert</div>
+        </div>
+    </header>
+    <!-- MOBILE TABS -->
+    <div class="mobile-tabs" id="mobile-tabs">
+        <button class="mobile-tab-btn active" onclick="switchMobileTab('session')">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M4 4h4v16H4zM10 4h4v16h-4zM16 4h4v16h-4z" />
+            </svg> Session
+        </button>
+        <button class="mobile-tab-btn" onclick="switchMobileTab('music')">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+            </svg> Music
+        </button>
+        <button class="mobile-tab-btn" onclick="switchMobileTab('fun')">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M12 2L9 9l-7 1 5 5-1 7 7-4 7 4-1-7 5-5-7-1z" />
+            </svg> Fun
+        </button>
+    </div>
+
+    <div class="main-wrapper">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar-left">
+            <div class="section" id="main-room-display"
+                style="display: none; background: #1a1a1a; padding: 20px; border-radius: 8px; text-align: center; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.5);">
+                <div
+                    style="font-size: 11px; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: bold;">
+                    Room Code</div>
+                <div id="room-code-val"
+                    style="font-size: 32px; font-weight: 900; color: var(--accent); letter-spacing: 6px; font-family: monospace;">
+                    ------</div>
+                
+                <!-- QR Code Display -->
+                <div id="host-qr-container" style="margin: 15px auto; width: 140px; height: 140px; background: #fff; padding: 10px; border-radius: 8px;">
+                </div>
+
+                <button id="btn-copy-code"
+                    style="margin-top: 5px; width: 100%; padding: 10px; background: #333; color: #fff; border: 1px solid #444; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; transition: 0.2s;">Copy
+                    Invite Link</button>
+                <button id="btn-leave-room"
+                    style="margin-top: 8px; width: 100%; padding: 8px; background: #4a1111; color: #ff9999; border: 1px solid #661111; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer; transition: 0.2s;">Leave
+                    Room</button>
+            </div>
+
+            <div class="section" style="display: none;">
+                <div class="section-title">PLAYBACK PERMISSIONS</div>
+                <div class="toggle-group" id="permission-toggles">
+                    <button class="toggle-btn" id="btn-perm-everyone">Everyone</button>
+                    <button class="toggle-btn active" id="btn-perm-admins">Admins</button>
+                </div>
+            </div>
+
+            <div class="section" style="flex:1; display:flex; flex-direction:column;">
+                <div class="section-title">CONNECTED USERS</div>
+                <div class="users-list" id="devices-list-container">
+                    <!-- Dynamic Users Rendered Here -->
+                </div>
+            </div>
+
+            <div class="tips-box">
+
+                <div id="upload-progress-container"
+                    style="display: none; background: #222; border: 1px solid var(--border); border-radius: 8px; padding: 15px; margin-bottom: 20px;">
+                    <div
+                        style="display: flex; justify-content: space-between; font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 8px;">
+                        <span id="upload-status-text">Uploading File...</span>
+                        <span id="upload-percentage">0%</span>
+                    </div>
+                    <div style="width: 100%; height: 6px; background: #111; border-radius: 3px; overflow: hidden;">
+                        <div id="upload-progress-bar"
+                            style="width: 0%; height: 100%; background: var(--accent); transition: width 0.1s linear;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="upload-btn" id="dropzone">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                            stroke-width="3">
+                            <path d="M12 5v14M5 12h14" />
+                        </svg>
+                    </div>
+                    <div class="text">
+                        <strong>Upload audio</strong>
+                        <span>Add music to queue</span>
+                    </div>
+                    <input type="file" id="file-input" accept="audio/*" style="display: none;">
+                </div>
+            </div>
+        </aside>
+
+        <!-- CENTER AREA -->
+        <section class="center-area">
+            <div class="search-bar">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input type="text" id="search-input" placeholder="What do you want to play? (Search mp3.pm)">
+            </div>
+
+            <div id="search-results-container"
+                style="display: none; width: 100%; max-height: 200px; overflow-y: auto; background: #1a1a1a; border: 1px solid var(--accent); border-radius: 8px; padding: 10px; margin-top: 16px; margin-bottom: 16px; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.5);">
+                <!-- Search Results Rendered Here -->
+            </div>
+
+            <div class="stage">
+                <!-- Visualizer sits behind library -->
+                <canvas id="visualizer-canvas"></canvas>
+
+                <div id="tracks-container">
+                    <!-- Library Tracks Rendered Here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT SIDEBAR (TABS) -->
+        <aside class="sidebar-right">
+            <div class="tabs-header">
+                <button class="tab-btn active" type="button" onclick="switchTab(event, 'chat')">Chat</button>
+                <button class="tab-btn" type="button" onclick="switchTab(event, 'spatial')">Spatial</button>
+            </div>
+
+            <!-- Chat Tab -->
+            <div class="tab-content" id="tab-content-chat">
+                <div class="chat-messages" id="chat-box">
+                    <div style="font-size: 11px; color: var(--text-muted); text-align: center; margin-top: auto;">
+                        System: End-to-end encrypted chat started.</div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Message">
+                    <button id="btn-send-chat" style="display:none;"></button>
+                </div>
+            </div>
+
+            <!-- Spatial Tab -->
+            <div class="tab-content hidden" id="tab-content-spatial">
+                <div class="section-title" style="margin-bottom: 16px;">ACOUSTIC PANNER</div>
+                <div class="stage-container" id="stage">
+                    <div class="stage-speaker-source" id="host-node" style="left: 150px; top: 60px;">
+                        <svg viewBox="0 0 24 24" width="16" height="16">
+                            <path fill="currentColor"
+                                d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" />
+                        </svg>
+                        <div class="device-label" style="top:-16px; bottom:auto;">Host</div>
+                    </div>
+                    <div class="stage-listener" id="listener">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path d="M12 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10z" />
+                            <path d="M12 18v4M4 18h16" />
+                        </svg>
+                        <div class="device-label">Focus</div>
+                    </div>
+                </div>
+                <p style="font-size: 11px; color: var(--text-muted); margin-top: 12px; text-align: center;">Drag the
+                    green focus node relative to the speakers in the circle to adjust your spatial audio.</p>
+
+                <div class="spatial-controls" style="display:flex; flex-direction:column; gap:10px; margin-top:16px;">
+                    <style>
+                        .switch {
+                            position: relative;
+                            display: inline-block;
+                            width: 44px;
+                            height: 24px;
+                        }
+
+                        .switch input {
+                            opacity: 0;
+                            width: 0;
+                            height: 0;
+                        }
+
+                        .slider {
+                            position: absolute;
+                            cursor: pointer;
+                            top: 0;
+                            left: 0;
+                            right: 0;
+                            bottom: 0;
+                            background-color: var(--surface-bg);
+                            transition: .4s;
+                            border-radius: 24px;
+                            border: 1px solid var(--border-color);
+                        }
+
+                        .slider:before {
+                            position: absolute;
+                            content: "";
+                            height: 18px;
+                            width: 18px;
+                            left: 2px;
+                            bottom: 2px;
+                            background-color: var(--text-muted);
+                            transition: .4s;
+                            border-radius: 50%;
+                        }
+
+                        input:checked+.slider {
+                            background-color: var(--neon-pink);
+                            border-color: var(--neon-pink);
+                        }
+
+                        input:checked+.slider:before {
+                            transform: translateX(20px);
+                            background-color: white;
+                        }
+                    </style>
+                    <div class="toggle-row"
+                        style="display:flex; justify-content:space-between; align-items:center; background:var(--glass-bg); padding:10px 15px; border-radius:12px; border:1px solid var(--border-color);">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+                            </svg>
+                            <span style="font-weight:600; font-size:13px;">Spatial Audio</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="btn-spatial-toggle" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-row"
+                        style="display:flex; justify-content:space-between; align-items:center; background:var(--glass-bg); padding:10px 15px; border-radius:12px; border:1px solid var(--border-color);">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                                <path d="M3 3v5h5" />
+                            </svg>
+                            <span style="font-weight:600; font-size:13px;">Rotate Music</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="btn-rotate-toggle">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+
+                    <div style="padding: 5px 10px 0 10px;">
+                        <div
+                            style="display:flex; justify-content:space-between; font-size: 11px; color:var(--text-muted); margin-bottom: 8px;">
+                            <span>Spatial Min Volume</span>
+                            <span id="min-vol-label">15%</span>
+                        </div>
+                        <input type="range" id="min-volume-slider" min="0" max="100" value="15"
+                            style="width: 100%; height: 4px; border-radius: 2px; appearance: none; background: var(--border-color); outline: none;">
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- BOTTOM PLAYER -->
+    <footer class="bottom-player">
+        <div class="player-left">
+            <div class="track-info" style="display:flex; flex-direction:column;">
+                <strong class="track-name" style="font-size: 13px;">No Track</strong>
+                <span class="track-artist" style="font-size: 11px; color: var(--text-muted);">---</span>
+            </div>
+        </div>
+
+        <div class="player-center">
+            <div class="player-controls">
+                <button class="ctrl-btn" id="btn-shuffle" title="Shuffle"><svg viewBox="0 0 24 24" width="16"
+                        height="16" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+                    </svg></button>
+                <button class="ctrl-btn" id="btn-prev-track" title="Previous Track"><svg viewBox="0 0 24 24" width="16"
+                        height="16" fill="currentColor">
+                        <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
+                    </svg></button>
+                <button class="ctrl-btn" id="btn-rewind" title="Rewind 10s"><svg viewBox="0 0 24 24" width="16"
+                        height="16" fill="currentColor">
+                        <path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z" />
+                    </svg></button>
+
+                <button class="play-btn" id="btn-play-pause">
+                    <svg viewBox="0 0 24 24" width="16" height="16">
+                        <path fill="currentColor" d="M8 5v14l11-7z" />
+                    </svg>
+                </button>
+
+                <button class="ctrl-btn" id="btn-forward" title="Forward 10s"><svg viewBox="0 0 24 24" width="16"
+                        height="16" fill="currentColor">
+                        <path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z" />
+                    </svg></button>
+                <button class="ctrl-btn" id="btn-next-track" title="Next Track"><svg viewBox="0 0 24 24" width="16"
+                        height="16" fill="currentColor">
+                        <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+                    </svg></button>
+                <button class="ctrl-btn" id="btn-loop" title="Loop Track"><svg viewBox="0 0 24 24" width="16"
+                        height="16" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="17 1 21 5 17 9" />
+                        <path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4" />
+                        <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                    </svg></button>
+            </div>
+
+            <div class="player-timeline">
+                <span id="current-time">0:00</span>
+                <div class="timeline-bar" id="progress-bar">
+                    <div class="timeline-fill" id="progress-fill"></div>
+                    <div class="slider-handle" id="progress-handle" style="display:none;"></div>
+                </div>
+                <span id="total-time">0:00</span>
+            </div>
+        </div>
+
+        <div class="player-right">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 0 1 0 7.07" />
+            </svg>
+            <input type="range" class="volume-slider" id="volume-slider" min="0" max="1" step="0.01" value="0.8">
+        </div>
+    </footer>
+
+    <!-- INITIAL ROLE CONFIG OVERLAY MODAL -->
+    <div class="overlay" id="welcome-overlay">
+        <div class="welcome-box">
+            <h2>Sync Wave</h2>
+            <p>Connect your devices for synchronized playback.</p>
+
+            <div class="device-type-select" id="welcome-main-options">
+                <button class="device-type-btn" id="btn-welcome-host">
+                    <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 8v8M8 12h8" />
+                    </svg>
+                    <span>CREATE ROOM</span>
+                </button>
+                <button class="device-type-btn" id="btn-welcome-client">
+                    <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M13.8 12H3" />
+                    </svg>
+                    <span>JOIN ROOM</span>
+                </button>
+            </div>
+
+            <div id="welcome-join-screen" style="display: none; flex-direction: column; gap: 16px; width: 100%;">
+                
+                <div class="input-group" style="text-align: left;">
+                    <label for="welcome-join-name">Choose your Alias (Name)</label>
+                    <input type="text" id="welcome-join-name" placeholder="E.g. Living Room, Phone 1...">
+                </div>
+
+                <div class="input-group" style="text-align: left; margin-top: 4px;">
+                    <label for="welcome-join-code">Enter Room Code</label>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="welcome-join-code" placeholder="6-DIGIT CODE"
+                            style="font-family: monospace; letter-spacing: 2px; flex: 1;">
+                        <button id="btn-scan-qr" style="background: #333; color: #fff; border: 1px solid #444; border-radius: 8px; padding: 0 16px; cursor: pointer; font-weight: bold;">
+                            Scan QR
+                        </button>
+                    </div>
+                </div>
+
+                <!-- QR Scanner Viewport -->
+                <div id="qr-reader-container" style="display: none; flex-direction: column; gap: 10px; align-items: center;">
+                    <div id="qr-reader" style="width: 100%; max-width: 300px; border-radius: 8px; overflow: hidden; border: 1px solid var(--accent);"></div>
+                    <button id="btn-close-scanner" style="background: transparent; color: #ff5555; border: none; font-size: 12px; cursor: pointer; text-decoration: underline;">Cancel Scan</button>
+                </div>
+
+                <button id="btn-welcome-join-submit"
+                    style="width: 100%; border: none; background: #fff; color: #000; font-weight: bold; border-radius: 8px; padding: 14px 20px; font-size: 13px; cursor: pointer;">
+                    JOIN ROOM NOW
+                </button>
+
+                <button id="btn-welcome-back"
+                    style="width: 100%; border: 1px solid #444; background: transparent; padding: 12px 20px; border-radius: 8px; color: #fff; cursor: pointer;">
+                    &larr; Back to Options
+                </button>
+            </div>
+
+            <div id="welcome-name-screen" style="display: none; flex-direction: column; gap: 16px; width: 100%;">
+                <div class="input-group" style="text-align: left;">
+                    <label for="welcome-device-name">Choose your Alias (Name)</label>
+                    <input type="text" id="welcome-device-name" placeholder="E.g. Living Room, Phone 1...">
+                </div>
+                <button id="btn-welcome-name-submit"
+                    style="width: 100%; border: none; background: #1ed760; color: #000; font-weight: bold; border-radius: 8px; padding: 14px 20px; font-size: 13px; cursor: pointer;">
+                    CONFIRM & ENTER
+                </button>
+            </div>
+
+            <div id="welcome-rejoin-screen" style="display: none; flex-direction: column; gap: 16px; width: 100%;">
+                <div style="font-size: 14px; text-align: center; color: var(--text-muted);">
+                    You have an active session in Room:
+                    <div id="rejoin-room-code-display"
+                        style="font-size: 32px; font-weight: bold; color: var(--accent); margin: 10px 0; letter-spacing: 4px; font-family: monospace;">
+                        ------</div>
+                </div>
+
+                <button id="btn-welcome-rejoin"
+                    style="width: 100%; border: none; background: #fff; color: #000; font-weight: bold; border-radius: 8px; padding: 14px 20px; font-size: 13px; cursor: pointer;">
+                    REJOIN ROOM
+                </button>
+
+                <button id="btn-welcome-leave-rejoin"
+                    style="width: 100%; border: 1px solid #444; background: transparent; padding: 12px 20px; border-radius: 8px; color: #ff5555; font-weight: bold; cursor: pointer;">
+                    Discard Session
+                </button>
+            </div>
+
+            <div id="welcome-alert" style="display: none; color: #ff4444; font-size: 12px; margin-top: 8px;"></div>
+        </div>
+    </div>
+
+    <!-- Hidden QR dependency (optional for code logic) -->
+    <div id="qrcode" style="display:none;"></div>
+
+    <!-- Script Inline Logic for Tabs -->
+    <script>
+        function switchTab(event, tabId) {
+            event.preventDefault(); // Stop any unintentional page reloads
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            event.currentTarget.classList.add('active');
+            document.getElementById('tab-content-' + tabId).classList.remove('hidden');
+        }
+
+        function switchMobileTab(tabName) {
+            document.querySelectorAll('.mobile-tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            document.querySelector('.sidebar-left').classList.remove('active-mobile-tab');
+            document.querySelector('.center-area').classList.remove('active-mobile-tab');
+            document.querySelector('.sidebar-right').classList.remove('active-mobile-tab');
+
+            if (tabName === 'session') document.querySelector('.sidebar-left').classList.add('active-mobile-tab');
+            if (tabName === 'music') document.querySelector('.center-area').classList.add('active-mobile-tab');
+            if (tabName === 'fun') document.querySelector('.sidebar-right').classList.add('active-mobile-tab');
+        }
+
+        // Initialize mobile state on load
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelector('.sidebar-left').classList.add('active-mobile-tab');
+        });
+    </script>
+
+    <!-- Script CDN Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="app.js?v=2.3.0"></script>
+</body>
+
+</html>

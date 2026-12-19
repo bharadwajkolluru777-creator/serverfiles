@@ -1,0 +1,13 @@
+# Prime Node Automations
+
+> Prime Node Automations translates natural language ideas into deployable web applications, high-converting landing pages, and automated workflows in seconds. Zero coding required.
+
+## Documentation & Core Capabilities
+
+- [Full Technical Documentation](https://primenode.app/llms-full.txt): Complete technical architecture, security, and performance specifications.
+- [How It Works](https://primenode.app/#how-it-works): Interactive 3-step compilation process for instant app generation.
+- [Three Core Engines](https://primenode.app/#engines-section): Learn about Web Applications, Digital Landing Pages, and AI Automations.
+- [Production Tech Ecosystem](https://primenode.app/#tech-stack-section): Overview of React 19, Next.js 15 App Router, OpenAI GPT-4o, Claude 3.5, and PostgreSQL.
+- [Performance Benchmarks](https://primenode.app/#performance-section): Google Core Web Vitals optimizations, sub-second LCP, and zero CLS guarantees.
+- [Transparent Pricing](https://primenode.app/#pricing): Tier details for Digital Resume ($180/yr), Digital Landing Pages ($468/yr), Web Applications ($1,428/yr), and AI Automations ($2,480/yr).
+- [Frequently Asked Questions](https://primenode.app/#faq-section): Turnaround times, source code ownership, performance, and custom API integrations.

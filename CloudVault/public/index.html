@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Vault - Secure Access</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="particles-js"></div>
+
+    <main class="auth-container glass-panel" id="auth-panel">
+        <div class="light-orb orb-1"></div>
+        <div class="light-orb orb-2"></div>
+
+        <!-- ===== MULTI-ACCOUNT SWITCHER PANEL ===== -->
+        <div id="remembered-panel" style="display:none;" class="auth-form active-form">
+
+            <!-- Phase 1: Account picker -->
+            <div id="rem-phase-picker">
+                <div class="form-header" style="text-align:center; margin-bottom:4px;">
+                    <h2>Choose Account</h2>
+                    <p style="color:var(--text-muted); font-size:0.85rem;">Select an account to unlock your vault.</p>
+                </div>
+                <!-- Account cards injected here by JS -->
+                <div id="rem-accounts-grid" style="
+                    display: flex; flex-wrap: wrap; gap: 14px;
+                    justify-content: center; margin: 18px 0 8px;
+                "></div>
+                <p style="text-align:center; margin-top:12px; font-size:0.83rem; color:var(--text-muted);">
+                    <a href="#" style="color:var(--primary); text-decoration:none;"
+                        onclick="clearAllRememberedUsers(); return false;">+ Use a different account</a>
+                </p>
+            </div>
+
+            <!-- Phase 2: Credential entry for selected account -->
+            <div id="rem-phase-cred" style="display:none;">
+                <div class="form-header" style="align-items:center; text-align:center;">
+                    <div id="rem-avatar" style="
+                        width: 70px; height: 70px; border-radius: 50%;
+                        background: linear-gradient(135deg, var(--primary), #3fb950);
+                        display: flex; align-items: center; justify-content: center;
+                        font-size: 2rem; font-weight: 700; color: #fff;
+                        margin: 0 auto 12px; box-shadow: 0 0 24px rgba(88,166,255,0.35);
+                    ">?</div>
+                    <h2 id="rem-displayname" style="margin-bottom:2px;">Username</h2>
+                    <p style="color:var(--text-muted); font-size:0.85rem;">Enter your credential to unlock.</p>
+                </div>
+
+                <div class="auth-type-selector" id="rem-auth-tabs">
+                    <button type="button" class="auth-type-btn active"
+                        onclick="setAuthType('rem', 'password')">Password</button>
+                    <button type="button" class="auth-type-btn" onclick="setAuthType('rem', 'pin')">PIN</button>
+                    <button type="button" class="auth-type-btn" onclick="setAuthType('rem', 'pattern')">Pattern</button>
+                </div>
+
+                <div class="auth-input-container" id="rem-input-container">
+                    <div class="input-group">
+                        <input type="password" id="rem-password" placeholder=" ">
+                        <label>Password</label>
+                    </div>
+                </div>
+
+                <div id="rem-error-msg" class="error-msg"></div>
+
+                <button type="button" class="primary-btn" id="rem-submit-btn" onclick="handleRememberedLogin()">
+                    Unlock Vault
+                </button>
+
+                <p style="text-align:center; margin-top:14px; font-size:0.83rem; color:var(--text-muted);">
+                    <a href="#" style="color:var(--primary); text-decoration:none;"
+                        onclick="showAccountPicker(); return false;">&#8592; Back to accounts</a>
+                    &nbsp;&bull;&nbsp;
+                    <a href="#" style="color:var(--text-muted); text-decoration:none;"
+                        onclick="removeRememberedUser(window._remSelectedUser); return false;">Remove this account</a>
+                </p>
+                <div style="text-align: center; margin-top: 15px;">
+                    <button type="button" class="btn-text" onclick="showForgotPasswordFlow()"
+                        style="background: none; border: none; font-size: 0.85rem; color: var(--primary); cursor: pointer; padding: 0;">
+                        Forgot Password?
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toggle (hidden when remembered panel is active) -->
+        <div class="auth-toggle" id="auth-tabs-toggle" style="position: relative; z-index: 1;">
+            <button class="toggle-btn active" id="btn-login" onclick="switchTab('login')">Login</button>
+            <button class="toggle-btn" id="btn-signup" onclick="switchTab('signup')">Sign Up</button>
+            <div class="toggle-slider" id="toggleSlider"></div>
+        </div>
+
+
+        <!-- Login Form -->
+
+        <form id="login-form" class="auth-form active-form" onsubmit="handleAuth(event)">
+            <div class="form-header">
+                <h2>Welcome Back</h2>
+                <p>Access your secure vault.</p>
+            </div>
+
+            <div class="input-group">
+                <input type="text" id="login-username" required placeholder=" ">
+                <label>Username</label>
+            </div>
+
+            <div class="auth-type-selector">
+                <button type="button" class="auth-type-btn active"
+                    onclick="setAuthType('login', 'password')">Password</button>
+                <button type="button" class="auth-type-btn" onclick="setAuthType('login', 'pin')">PIN</button>
+                <button type="button" class="auth-type-btn" onclick="setAuthType('login', 'pattern')">Pattern</button>
+            </div>
+
+            <div class="auth-input-container" id="login-input-container">
+                <!-- Dynamic input (Password, PIN, Pattern) goes here -->
+                <div class="input-group">
+                    <input type="password" id="login-password" required placeholder=" ">
+                    <label>Password</label>
+                </div>
+            </div>
+
+            <div id="login-error-msg" class="error-msg"></div>
+
+            <button type="submit" class="primary-btn" id="login-submit-btn">Unlock Vault</button>
+
+            <div style="text-align: center; margin-top: 15px;">
+                <button type="button" class="btn-text" onclick="showForgotPasswordFlow()"
+                    style="background: none; border: none; font-size: 0.85rem; color: var(--primary); cursor: pointer; padding: 0;">
+                    Forgot Password?
+                </button>
+            </div>
+        </form>
+
+        <!-- Signup Form -->
+        <form id="signup-form" class="auth-form" onsubmit="handleAuth(event)">
+            <div class="form-header">
+                <h2>Create Vault</h2>
+                <p>Set up your secure storage.</p>
+            </div>
+
+            <div class="step-indicator" id="signup-indicators">
+                <div class="step-dot active"></div>
+                <div class="step-dot"></div>
+                <div class="step-dot"></div>
+            </div>
+
+            <!-- Step 1: Basic Info -->
+            <div class="form-step active-step" id="step-1">
+                <div class="input-group">
+                    <input type="text" id="signup-name" required placeholder=" ">
+                    <label>Full Name</label>
+                </div>
+                <div class="input-group">
+                    <input type="date" id="signup-dob" required>
+                    <label class="date-label">Date of Birth</label>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="signup-email" required placeholder=" ">
+                    <label>Email Address</label>
+                </div>
+                <div class="step-navigation">
+                    <button type="button" class="step-btn primary-btn" onclick="nextStep(2)">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Credentials -->
+            <div class="form-step" id="step-2">
+                <div class="input-group">
+                    <input type="text" id="signup-username" required placeholder=" ">
+                    <label>Choose Username</label>
+                </div>
+
+                <label class="section-label">Master Key Type</label>
+                <div class="auth-type-selector">
+                    <button type="button" class="auth-type-btn active"
+                        onclick="setAuthType('signup', 'password')">Password</button>
+                    <button type="button" class="auth-type-btn" onclick="setAuthType('signup', 'pin')">PIN</button>
+                    <button type="button" class="auth-type-btn"
+                        onclick="setAuthType('signup', 'pattern')">Pattern</button>
+                </div>
+
+                <div class="auth-input-container" id="signup-input-container">
+                    <!-- Dynamic input (Password, PIN, Pattern) goes here -->
+                    <div class="input-group">
+                        <input type="password" id="signup-password" required placeholder=" ">
+                        <label>Password</label>
+                    </div>
+                </div>
+
+                <div class="step-navigation double">
+                    <button type="button" class="step-btn btn-secondary" onclick="prevStep(1)">Back</button>
+                    <button type="button" class="step-btn primary-btn" onclick="nextStep(3)">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Security Question -->
+            <div class="form-step" id="step-3">
+                <div class="input-group">
+                    <select id="signup-sec-question" required>
+                        <option value="" disabled selected></option>
+                        <option value="pet">What was your first pet's name?</option>
+                        <option value="school">What was your elementary school?</option>
+                        <option value="city">In what city were you born?</option>
+                    </select>
+                    <label class="select-label">Security Question</label>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="signup-sec-answer" required placeholder=" ">
+                    <label>Answer</label>
+                </div>
+                <div class="step-navigation double">
+                    <button type="button" class="step-btn btn-secondary" onclick="prevStep(2)">Back</button>
+                    <button type="submit" class="step-btn primary-btn" id="signup-submit-btn">Initialize Vault</button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Forgot Password Form -->
+        <form id="forgot-password-form" class="auth-form" style="display:none;" onsubmit="event.preventDefault();">
+            <div class="form-header" style="margin-bottom: 20px;">
+                <h2>Recover Password</h2>
+                <p>Answer your security question.</p>
+            </div>
+
+            <!-- FP Step 1: Username -->
+            <div id="fp-step-1" class="form-step active-step" data-auto="">
+                <div class="input-group">
+                    <input type="text" id="fp-username" required placeholder=" ">
+                    <label>Username</label>
+                </div>
+                <div id="fp-error-msg-1" class="error-msg"></div>
+                <div class="step-navigation double">
+                    <button type="button" class="step-btn btn-secondary" onclick="cancelForgotPassword()">Cancel</button>
+                    <button type="button" class="step-btn primary-btn" onclick="fetchSecurityQuestion()">Next</button>
+                </div>
+            </div>
+
+            <!-- FP Step 2: Answer Question -->
+            <div id="fp-step-2" class="form-step" style="display:none;">
+                <p style="font-size: 0.95rem; color: var(--text-main); margin-bottom: 15px; text-align: center; font-weight: 500;"
+                    id="fp-sq-label"></p>
+                <div class="input-group">
+                    <input type="text" id="fp-sq-answer" required placeholder=" ">
+                    <label>Your Answer</label>
+                </div>
+                <div id="fp-error-msg-2" class="error-msg"></div>
+                <div class="step-navigation double">
+                    <button type="button" class="step-btn btn-secondary"
+                        onclick="resetForgotPasswordState()">Back</button>
+                    <button type="button" class="step-btn primary-btn" onclick="verifySQAnswer()">Verify</button>
+                </div>
+            </div>
+
+            <!-- FP Step 3: Set New Password -->
+            <div id="fp-step-3" class="form-step" style="display:none;">
+                <p style="text-align: center; color: #3fb950; margin-bottom: 15px;">&#10003; Identity Verified</p>
+                <div class="input-group">
+                    <input type="password" id="fp-new-password" required placeholder=" ">
+                    <label>New Password</label>
+                </div>
+                <div id="fp-error-msg-3" class="error-msg"></div>
+                <div class="step-navigation double">
+                    <button type="button" class="step-btn btn-secondary"
+                        onclick="cancelForgotPassword()">Cancel</button>
+                    <button type="button" class="step-btn primary-btn" onclick="submitPasswordReset()">Reset
+                        Password</button>
+                </div>
+            </div>
+        </form>
+    </main>
+
+    <!-- Success Animation Overlay -->
+    <div class="locker-overlay" id="lockerOverlay">
+        <div class="locker-door">
+            <div class="locker-wheel">
+                <div class="wheel-spoke"></div>
+                <div class="wheel-spoke"></div>
+                <div class="wheel-spoke"></div>
+                <div class="wheel-spoke"></div>
+                <div class="wheel-center"></div>
+            </div>
+            <div class="locker-bolt top"></div>
+            <div class="locker-bolt bottom"></div>
+            <div class="locker-bolt left"></div>
+            <div class="locker-bolt right"></div>
+        </div>
+    </div>
+
+    <!-- Hidden template inputs for PIN and Pattern -->
+    <template id="tpl-password">
+        <div class="input-group">
+            <input type="password" class="auth-secret" required placeholder=" ">
+            <label>Password</label>
+        </div>
+    </template>
+
+    <template id="tpl-pin">
+        <div class="pin-container">
+            <!-- Removed readonly so desktop users can type their PIN -->
+            <input type="password" class="auth-secret pin-display" required placeholder="Enter PIN" maxlength="8">
+            <div class="pin-pad">
+                <button type="button" onclick="appendPin(this, 1)">1</button>
+                <button type="button" onclick="appendPin(this, 2)">2</button>
+                <button type="button" onclick="appendPin(this, 3)">3</button>
+                <button type="button" onclick="appendPin(this, 4)">4</button>
+                <button type="button" onclick="appendPin(this, 5)">5</button>
+                <button type="button" onclick="appendPin(this, 6)">6</button>
+                <button type="button" onclick="appendPin(this, 7)">7</button>
+                <button type="button" onclick="appendPin(this, 8)">8</button>
+                <button type="button" onclick="appendPin(this, 9)">9</button>
+                <button type="button" class="pin-clear" onclick="clearPin(this)">C</button>
+                <button type="button" onclick="appendPin(this, 0)">0</button>
+                <button type="button" class="pin-back" onclick="backspacePin(this)">&#9003;</button>
+            </div>
+            <div class="pin-desktop-msg">Please use your keyboard to enter your PIN.</div>
+        </div>
+    </template>
+
+    <template id="tpl-pattern">
+        <div class="pattern-lock-container">
+            <input type="password" class="auth-secret hidden-input" required>
+            <svg class="pattern-lines"></svg>
+            <div class="pattern-grid">
+                <!-- JS populated dots -->
+            </div>
+            <p class="pattern-instruction">Draw pattern</p>
+        </div>
+    </template>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
